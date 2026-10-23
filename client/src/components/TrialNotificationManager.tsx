@@ -271,7 +271,7 @@ export function TrialNotificationManager({
           </CardHeader>
           <CardContent>
             <p className="text-sm mb-4">
-              Upgrade to a paid plan now to continue using OAAS and maintain your
+              Upgrade to a paid plan now to continue using OpsNexAI and maintain your
               observability infrastructure without interruption.
             </p>
             <Button className="bg-teal-600 hover:bg-teal-700">
@@ -297,7 +297,7 @@ export function TrialNotificationManager({
           </CardHeader>
           <CardContent>
             <p className="text-sm mb-4">
-              Your OAAS trial has expired. Upgrade to a paid plan to regain access
+              Your OpsNexAI trial has expired. Upgrade to a paid plan to regain access
               and continue monitoring your AI systems.
             </p>
             <Button className="bg-teal-600 hover:bg-teal-700">

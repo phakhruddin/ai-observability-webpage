@@ -99,7 +99,7 @@ export function getScheduledReminders(startDate: Date, trialDays: number = 14): 
       scheduledDate: new Date(startDate.getTime() + 13 * 24 * 60 * 60 * 1000),
       status: 'pending',
       retryCount: 0,
-      message: 'Your trial expires tomorrow! Upgrade now to keep using OAAS.',
+      message: 'Your trial expires tomorrow! Upgrade now to keep using OpsNexAI.',
     });
   }
   
@@ -112,10 +112,10 @@ export function getScheduledReminders(startDate: Date, trialDays: number = 14): 
 export function getNotificationTemplate(type: TrialNotification['type']): NotificationTemplate {
   const templates: Record<TrialNotification['type'], NotificationTemplate> = {
     day_3_reminder: {
-      subject: 'Your OAAS Trial is Underway - Explore More Features',
+      subject: 'Your OpsNexAI Trial is Underway - Explore More Features',
       title: 'Day 3 of Your Trial',
       headline: 'You\'re off to a great start!',
-      body: 'You\'ve been using OAAS for 3 days. Discover advanced features like custom alert rules, webhook integrations, and real-time monitoring to maximize your trial experience.',
+      body: 'You\'ve been using OpsNexAI for 3 days. Discover advanced features like custom alert rules, webhook integrations, and real-time monitoring to maximize your trial experience.',
       cta: {
         text: 'Explore Advanced Features',
         url: '/dashboard',
@@ -123,10 +123,10 @@ export function getNotificationTemplate(type: TrialNotification['type']): Notifi
       features: ['Custom Alert Rules', 'Webhook Integrations', 'Real-time Monitoring', 'Team Collaboration'],
     },
     day_7_reminder: {
-      subject: 'Halfway Through Your OAAS Trial - See Your ROI',
+      subject: 'Halfway Through Your OpsNexAI Trial - See Your ROI',
       title: 'Day 7 of Your Trial',
       headline: 'You\'re halfway through!',
-      body: 'Check your trial dashboard to see how much you\'ve already saved with OAAS. View your usage metrics, cost savings, and integration status to understand the full value.',
+      body: 'Check your trial dashboard to see how much you\'ve already saved with OpsNexAI. View your usage metrics, cost savings, and integration status to understand the full value.',
       cta: {
         text: 'View Your Savings',
         url: '/dashboard',
@@ -134,10 +134,10 @@ export function getNotificationTemplate(type: TrialNotification['type']): Notifi
       features: ['Cost Savings Calculator', 'Usage Analytics', 'Integration Status', 'Performance Metrics'],
     },
     day_13_reminder: {
-      subject: 'Last Chance: Your OAAS Trial Expires Tomorrow',
+      subject: 'Last Chance: Your OpsNexAI Trial Expires Tomorrow',
       title: 'Day 13 of Your Trial',
       headline: 'Your trial ends tomorrow!',
-      body: 'Don\'t lose access to OAAS. Upgrade your account now to continue monitoring your AI systems with advanced observability features. Lock in your pricing today.',
+      body: 'Don\'t lose access to OpsNexAI. Upgrade your account now to continue monitoring your AI systems with advanced observability features. Lock in your pricing today.',
       cta: {
         text: 'Upgrade Now',
         url: '/pricing',
@@ -145,10 +145,10 @@ export function getNotificationTemplate(type: TrialNotification['type']): Notifi
       features: ['Unlimited Alerts', 'Priority Support', 'Advanced Analytics', 'Custom Integrations'],
     },
     expiration_warning: {
-      subject: 'Your OAAS Trial Has Expired',
+      subject: 'Your OpsNexAI Trial Has Expired',
       title: 'Trial Expired',
       headline: 'Your trial has ended',
-      body: 'Your OAAS trial has expired. Upgrade to a paid plan to continue using OAAS and maintain your observability infrastructure.',
+      body: 'Your OpsNexAI trial has expired. Upgrade to a paid plan to continue using OpsNexAI and maintain your observability infrastructure.',
       cta: {
         text: 'Upgrade to Paid Plan',
         url: '/pricing',

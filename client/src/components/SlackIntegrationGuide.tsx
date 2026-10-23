@@ -8,7 +8,7 @@ import { toast } from "sonner";
 /**
  * Slack Integration Guide Component
  * 
- * Comprehensive guide for connecting OAAS to Slack workspace:
+ * Comprehensive guide for connecting OpsNexAI to Slack workspace:
  * - Bot creation and setup
  * - Channel configuration
  * - Notification customization
@@ -90,7 +90,7 @@ function StepCard({
 export function SlackIntegrationGuide() {
   const [selectedNotificationType, setSelectedNotificationType] = useState("critical");
 
-  const botSetupCode = `# Using OAAS CLI to create Slack bot
+  const botSetupCode = `# Using OpsNexAI CLI to create Slack bot
 oaas slack-bot create \\
   --workspace-name "My Company" \\
   --channel "#alerts" \\
@@ -101,7 +101,7 @@ https://hooks.slack.com/services/YOUR/WEBHOOK/URL
 
 # Test webhook with curl
 curl -X POST -H 'Content-type: application/json' \\
-  --data '{"text":"Test alert from OAAS"}' \\
+  --data '{"text":"Test alert from OpsNexAI"}' \\
   https://hooks.slack.com/services/YOUR/WEBHOOK/URL`;
 
   const notificationConfigCode = `{
@@ -168,7 +168,7 @@ oaas notification-rule create \\
                   <ol className="space-y-2 text-sm text-muted-foreground">
                     <li>1. Visit <a href="https://api.slack.com/apps" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">api.slack.com/apps</a></li>
                     <li>2. Click "Create New App" → "From scratch"</li>
-                    <li>3. Name: "OpsNexAI OAAS" (or your preferred name)</li>
+                    <li>3. Name: "OpsNexAI OpsNexAI" (or your preferred name)</li>
                     <li>4. Select your Slack workspace</li>
                     <li>5. Click "Create App"</li>
                   </ol>
@@ -242,12 +242,12 @@ oaas notification-rule create \\
 
               <StepCard
                 number={5}
-                title="Connect to OAAS"
-                description="Add your bot token to OAAS settings"
+                title="Connect to OpsNexAI"
+                description="Add your bot token to OpsNexAI settings"
               >
                 <CodeBlock code={botSetupCode} language="bash" />
                 <p className="text-xs text-muted-foreground">
-                  Or paste your bot token in the OAAS dashboard under Settings → Integrations → Slack
+                  Or paste your bot token in the OpsNexAI dashboard under Settings → Integrations → Slack
                 </p>
               </StepCard>
             </div>
@@ -284,7 +284,7 @@ oaas notification-rule create \\
                     </div>
                     <div className="p-3 rounded-lg bg-background/50 border border-accent/20">
                       <p className="font-mono text-sm text-accent">#oaas-logs</p>
-                      <p className="text-xs text-muted-foreground mt-1">OAAS system logs and status updates</p>
+                      <p className="text-xs text-muted-foreground mt-1">OpsNexAI system logs and status updates</p>
                     </div>
                   </div>
                 </div>
@@ -293,7 +293,7 @@ oaas notification-rule create \\
               <StepCard
                 number={2}
                 title="Invite Bot to Channels"
-                description="Add the OAAS bot to each channel you want to receive alerts"
+                description="Add the OpsNexAI bot to each channel you want to receive alerts"
               >
                 <div className="bg-background/50 border border-border/50 rounded-lg p-4 space-y-3">
                   <p className="text-sm text-muted-foreground">
@@ -304,7 +304,7 @@ oaas notification-rule create \\
                     <li>2. Click the channel name at the top</li>
                     <li>3. Go to "Members" tab</li>
                     <li>4. Click "Add members"</li>
-                    <li>5. Search for "OpsNexAI OAAS" and add it</li>
+                    <li>5. Search for "OpsNexAI OpsNexAI" and add it</li>
                   </ol>
                 </div>
               </StepCard>
@@ -343,7 +343,7 @@ oaas notification-rule create \\
                   <p className="text-sm text-muted-foreground mb-3">Example channel topics:</p>
                   <div className="space-y-2">
                     <div className="p-2 bg-black/50 rounded border border-accent/10 text-xs font-mono text-foreground">
-                      Critical production alerts from OAAS. Requires immediate action.
+                      Critical production alerts from OpsNexAI. Requires immediate action.
                     </div>
                     <div className="p-2 bg-black/50 rounded border border-accent/10 text-xs font-mono text-foreground">
                       Non-critical alerts and warnings. Review during business hours.
@@ -474,7 +474,7 @@ oaas notification-rule create \\
               Bot not sending messages
             </h4>
             <ul className="text-sm text-muted-foreground space-y-1">
-              <li>• Verify bot token is correct in OAAS settings</li>
+              <li>• Verify bot token is correct in OpsNexAI settings</li>
               <li>• Ensure bot is added to the target channel</li>
               <li>• Check channel permissions allow bot to post</li>
               <li>• Review bot scopes include chat:write</li>
@@ -500,7 +500,7 @@ oaas notification-rule create \\
               Missing alerts
             </h4>
             <ul className="text-sm text-muted-foreground space-y-1">
-              <li>• Check alert rules are enabled in OAAS</li>
+              <li>• Check alert rules are enabled in OpsNexAI</li>
               <li>• Verify notification channels are configured</li>
               <li>• Review alert conditions match your data</li>
               <li>• Check Slack workspace notification settings</li>

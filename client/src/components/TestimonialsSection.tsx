@@ -135,9 +135,9 @@ export function TestimonialsSection({ className = "" }: TestimonialsSectionProps
     <section className={`py-20 bg-secondary ${className}`}>
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold mb-4">Trusted by Leading AI Teams</h2>
+          <h2 className="text-4xl font-bold mb-4">Patterns teams use to operate AI</h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            See how companies across industries are using our platform to build reliable, observable AI systems.
+            Explore common operational workflows for building reliable, observable AI systems.
           </p>
         </div>
 
@@ -220,7 +220,7 @@ export function TestimonialsSection({ className = "" }: TestimonialsSectionProps
 
         {/* Testimonial Grid - Show all at once on desktop */}
         <div className="mt-16 pt-12 border-t border-border">
-          <h3 className="text-2xl font-bold mb-8 text-center">More Customer Success Stories</h3>
+          <h3 className="text-2xl font-bold mb-8 text-center">More Operational patterns</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {testimonials.map((testimonial) => (
               <Card
@@ -260,20 +260,20 @@ export function TestimonialsSection({ className = "" }: TestimonialsSectionProps
         <div className="mt-16 pt-12 border-t border-border">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             <div>
-              <p className="text-3xl font-bold text-accent mb-2">500+</p>
-              <p className="text-sm text-muted-foreground">Active Customers</p>
+              <p className="text-3xl font-bold text-accent mb-2">Trace context</p>
+              <p className="text-sm text-muted-foreground">Workflow coverage</p>
             </div>
             <div>
-              <p className="text-3xl font-bold text-accent mb-2">99.9%</p>
-              <p className="text-sm text-muted-foreground">Uptime SLA</p>
+              <p className="text-3xl font-bold text-accent mb-2">Quality signals</p>
+              <p className="text-sm text-muted-foreground">Availability is one signal</p>
             </div>
             <div>
-              <p className="text-3xl font-bold text-accent mb-2">2B+</p>
-              <p className="text-sm text-muted-foreground">Traces Processed</p>
+              <p className="text-3xl font-bold text-accent mb-2">Multi-step</p>
+              <p className="text-sm text-muted-foreground">Execution paths</p>
             </div>
             <div>
-              <p className="text-3xl font-bold text-accent mb-2">4.9/5</p>
-              <p className="text-sm text-muted-foreground">Customer Rating</p>
+              <p className="text-3xl font-bold text-accent mb-2">Trace-level</p>
+              <p className="text-sm text-muted-foreground">Evaluation context</p>
             </div>
           </div>
         </div>

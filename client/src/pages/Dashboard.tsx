@@ -97,7 +97,7 @@ export default function Dashboard() {
         <div className="mb-8">
           <h1 className="text-4xl font-bold text-foreground mb-2">Trial Dashboard</h1>
           <p className="text-lg text-muted-foreground">
-            Monitor your OAAS usage and see the value in real-time
+            Monitor your OpsNexAI usage and see the value in real-time
           </p>
         </div>
 

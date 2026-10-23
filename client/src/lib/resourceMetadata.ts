@@ -22,8 +22,8 @@ export interface ResourceMetadata {
 export const caseStudyMetadata: ResourceMetadata[] = [
   {
     id: 'case-study-1',
-    title: 'E-commerce Platform: Reducing MTTR by 85%',
-    description: 'How ShopHub reduced mean time to resolution from 45 minutes to 7 minutes using OAAS AI-powered root cause analysis.',
+    title: 'E-commerce workflow: tracing incident context',
+    description: 'A practical look at using trace context, evaluation signals, and workflow history to investigate AI-assisted incidents.',
     type: 'case-study',
     industries: ['E-commerce', 'SaaS'],
     useCases: ['incident-response', 'cost-optimization'],
@@ -35,8 +35,8 @@ export const caseStudyMetadata: ResourceMetadata[] = [
   },
   {
     id: 'case-study-2',
-    title: 'FinTech Platform: Achieving 99.95% SLA',
-    description: 'PaymentFlow implemented OAAS to maintain 99.95% uptime SLA while processing $50M+ daily transactions.',
+    title: 'FinTech workflow: observing high-stakes AI decisions',
+    description: 'How teams can connect privacy controls, evaluation signals, and operational context around AI workflows in regulated environments.',
     type: 'case-study',
     industries: ['FinTech'],
     useCases: ['compliance', 'performance', 'security'],
@@ -81,7 +81,7 @@ export const testimonialMetadata: ResourceMetadata[] = [
   {
     id: 'testimonial-1',
     title: 'ShopHub Success Story',
-    description: 'Reduced alert fatigue and improved MTTR with AI-powered observability.',
+    description: 'A workflow example for connecting alert context with AI-assisted investigation.',
     type: 'testimonial',
     industries: ['E-commerce'],
     useCases: ['incident-response', 'cost-optimization'],
@@ -92,7 +92,7 @@ export const testimonialMetadata: ResourceMetadata[] = [
   {
     id: 'testimonial-2',
     title: 'PaymentFlow Success Story',
-    description: 'Achieved 99.95% SLA with proactive anomaly detection and compliance monitoring.',
+    description: 'A workflow example for observing evaluation, privacy, and operational signals together.',
     type: 'testimonial',
     industries: ['FinTech'],
     useCases: ['compliance', 'performance'],

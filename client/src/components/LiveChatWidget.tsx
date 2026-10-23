@@ -98,7 +98,7 @@ export function LiveChatWidget() {
       return "Great question! OpsNexAI offers real-time tracing, multi-agent orchestration, PII masking, error detection, and performance analytics. Would you like to know more about any specific feature?";
     }
     if (lowerMessage.includes("price") || lowerMessage.includes("cost")) {
-      return "We offer flexible pricing starting at $299/month for startups. Enterprise plans are available with custom pricing. Visit our pricing section or I can connect you with our sales team!";
+      return "We do not publish pricing here. Share your workflow and expected usage through the contact form, and the OpsNexAI team can discuss the right evaluation path.";
     }
     if (lowerMessage.includes("demo")) {
       return "I'd love to show you OpsNexAI in action! You can schedule a demo with our team at your convenience. Would you like me to connect you with a sales representative?";

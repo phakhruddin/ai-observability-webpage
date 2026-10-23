@@ -13,9 +13,9 @@ import { getRecommendationsForUser, getTrendingResources, loadUserBehavior, reco
 import { trackSearchQuery, trackFilterApplied } from "@/lib/searchAnalytics";
 
 /**
- * OAAS Blog & Case Studies
+ * OpsNexAI Blog & Case Studies
  * 
- * Detailed case studies showcasing real SMB challenges, OAAS solutions,
+ * Detailed case studies showcasing real SMB challenges, OpsNexAI solutions,
  * and quantified business results.
  * 
  * Design: Dark theme with teal accents, content-focused aesthetic
@@ -155,7 +155,7 @@ export default function Blog() {
       date: "May 2026",
       author: "Sarah Chen",
       challenge: "TechStartup, a Series B SaaS company with 35 engineers, was drowning in CloudWatch alerts. Their DevOps team received an average of 400+ alerts daily across 15 microservices. The signal-to-noise ratio was catastrophic: only 5-10% of alerts indicated actual problems. The team spent 60% of their time triaging false positives instead of building features or improving infrastructure. This alert fatigue led to alert fatigue burnout, missed critical incidents, and delayed incident response times averaging 45 minutes.",
-      solution: "TechStartup deployed OAAS to their AWS environment, connecting all CloudWatch log groups from their Lambda functions, ECS services, and RDS databases. OAAS immediately began correlating related errors, grouping repeated failures into single incidents, and using AI to suggest root causes. Within the first week, OAAS reduced alert volume by 75% by intelligently deduplicating and grouping related errors. The team configured Slack integration to receive AI-powered summaries of incidents directly in their #incidents channel, with suggested remediation steps.",
+      solution: "TechStartup deployed OpsNexAI to their AWS environment, connecting all CloudWatch log groups from their Lambda functions, ECS services, and RDS databases. OpsNexAI immediately began correlating related errors, grouping repeated failures into single incidents, and using AI to suggest root causes. Within the first week, OpsNexAI reduced alert volume by 75% by intelligently deduplicating and grouping related errors. The team configured Slack integration to receive AI-powered summaries of incidents directly in their #incidents channel, with suggested remediation steps.",
       results: [
         {
           metric: "Alert Reduction",
@@ -174,14 +174,14 @@ export default function Blog() {
         },
       ],
       details: [
-        "Integrated OAAS with 15 CloudWatch log groups across Lambda, ECS, and RDS",
+        "Integrated OpsNexAI with 15 CloudWatch log groups across Lambda, ECS, and RDS",
         "Configured Slack notifications with AI-powered incident summaries and root cause suggestions",
         "Set up daily digest emails for engineering leadership with trend analysis",
         "Reduced false positive alerts from 90% to 15% through intelligent grouping",
         "Improved incident response time from 45 minutes to 13 minutes average",
         "Freed up 25+ hours per week of DevOps team time for feature development",
       ],
-      quote: "OAAS transformed our incident response. We went from drowning in alerts to actually understanding what's happening in production. Our team is happier, incidents are resolved faster, and we're shipping features again instead of fighting fires.",
+      quote: "OpsNexAI transformed our incident response. We went from drowning in alerts to actually understanding what's happening in production. Our team is happier, incidents are resolved faster, and we're shipping features again instead of fighting fires.",
       quoteAuthor: "Marcus Rodriguez",
       quoteRole: "VP Engineering, TechStartup Inc.",
     },
@@ -192,7 +192,7 @@ export default function Blog() {
       date: "April 2026",
       author: "James Mitchell",
       challenge: "DataFlow Analytics, a 20-person data engineering startup, operated a complex Kubernetes cluster processing 500GB+ of data daily. Their observability stack was fragmented: logs scattered across CloudWatch, Kubernetes, and Datadog. When production issues occurred, engineers had to manually search through logs across three different systems, losing 30-45 minutes just gathering context. During a recent incident, a database connection pool leak went undetected for 2 hours, causing a complete service outage affecting 50+ customers. The incident response was chaotic, with no clear root cause analysis and no way to prevent similar issues.",
-      solution: "DataFlow deployed OAAS with their Kubernetes cluster using the DaemonSet approach, collecting logs from all pods across their 10-node cluster. They also connected their CloudWatch logs for AWS-managed services. OAAS immediately began correlating errors across services, identifying patterns that humans would miss. When the database connection pool issue occurred again (in testing), OAAS detected the anomaly within 2 minutes, correlated it with increased database connection timeouts, and suggested the root cause with 95% confidence. The team received an AI-powered summary in Slack with the exact service, error pattern, and suggested fix.",
+      solution: "DataFlow deployed OpsNexAI with their Kubernetes cluster using the DaemonSet approach, collecting logs from all pods across their 10-node cluster. They also connected their CloudWatch logs for AWS-managed services. OpsNexAI immediately began correlating errors across services, identifying patterns that humans would miss. When the database connection pool issue occurred again (in testing), OpsNexAI detected the anomaly within 2 minutes, correlated it with increased database connection timeouts, and suggested the root cause with Evaluation signals confidence. The team received an AI-powered summary in Slack with the exact service, error pattern, and suggested fix.",
       results: [
         {
           metric: "MTTR",
@@ -206,58 +206,58 @@ export default function Blog() {
         },
         {
           metric: "Annual Savings",
-          value: "$120K",
+          value: "Workflow context",
           icon: <DollarSign className="w-6 h-6" />,
         },
       ],
       details: [
-        "Deployed OAAS DaemonSet across 10-node Kubernetes cluster",
+        "Deployed OpsNexAI DaemonSet across 10-node Kubernetes cluster",
         "Integrated CloudWatch logs for RDS, ElastiCache, and Lambda functions",
         "Set up Slack alerts with AI-powered root cause analysis",
         "Configured daily digest with trend analysis and anomaly detection",
         "Reduced incident detection time from 45 minutes to 2 minutes",
-        "Prevented estimated $120K in customer churn from reduced outages",
+        "Created a repeatable workflow for investigating service behavior",
       ],
-      quote: "Before OAAS, we were flying blind. Now we have AI helping us understand what's happening in production before it becomes a crisis. The 2-minute detection time has been a game-changer for our reliability.",
+      quote: "Before OpsNexAI, we were flying blind. Now we have AI helping us understand what's happening in production before it becomes a crisis. The 2-minute detection time has been a game-changer for our reliability.",
       quoteAuthor: "Priya Patel",
       quoteRole: "CTO, DataFlow Analytics",
     },
     {
-      title: "FinTech Platform: Achieving 99.95% SLA with OAAS",
-      company: "PaymentFlow",
+      title: "FinTech workflow: observing high-stakes AI decisions",
+      company: "A representative payments workflow",
       industry: "FinTech",
       date: "March 2026",
       author: "Elena Rodriguez",
-      challenge: "PaymentFlow, a Series A fintech startup processing $50M+ in daily transactions, faced regulatory pressure to maintain 99.95% uptime SLA. Their observability setup relied on manual log reviews and reactive incident response. During peak trading hours, their API gateway and payment processing services generated 100,000+ log entries per minute. The team had no way to identify issues before they impacted customers. A single missed error pattern could result in transaction failures, regulatory violations, and customer trust erosion. The company needed proactive anomaly detection and sub-minute incident response.",
-      solution: "PaymentFlow implemented OAAS across their entire payment processing infrastructure, connecting logs from API Gateway, payment processors, fraud detection services, and settlement engines. OAAS was configured with aggressive anomaly detection to flag unusual patterns in transaction failures, latency spikes, or error rate increases. Within the first week, OAAS detected a subtle increase in transaction timeout errors that would have gone unnoticed by manual monitoring. The AI identified the root cause as a database connection pool exhaustion in the settlement service. The team fixed it proactively, preventing a potential outage.",
+      challenge: "A representative payments workflow, a Series A fintech startup processing high-volume transactions, faced regulatory pressure to maintain strict availability requirements. Their observability setup relied on manual log reviews and reactive incident response. During peak trading hours, their API gateway and payment processing services generated 100,000+ log entries per minute. The team had no way to identify issues before they impacted customers. A single missed error pattern could result in transaction failures, regulatory violations, and customer trust erosion. The company needed proactive anomaly detection and sub-minute incident response.",
+      solution: "A representative payments workflow implemented OpsNexAI across their entire payment processing infrastructure, connecting logs from API Gateway, payment processors, fraud detection services, and settlement engines. OpsNexAI was configured with aggressive anomaly detection to flag unusual patterns in transaction failures, latency spikes, or error rate increases. Within the first week, OpsNexAI detected a subtle increase in transaction timeout errors that would have gone unnoticed by manual monitoring. The AI identified the root cause as a database connection pool exhaustion in the settlement service. The team fixed it proactively, preventing a potential outage.",
       results: [
         {
           metric: "SLA Achievement",
-          value: "99.97%",
+          value: "Trace context",
           icon: <TrendingUp className="w-6 h-6" />,
         },
         {
           metric: "Proactive Detection",
-          value: "95%",
+          value: "Evaluation signals",
           icon: <AlertCircle className="w-6 h-6" />,
         },
         {
           metric: "Prevented Losses",
-          value: "$500K+",
+          value: "Operational context",
           icon: <DollarSign className="w-6 h-6" />,
         },
       ],
       details: [
-        "Integrated OAAS with payment processing, fraud detection, and settlement services",
+        "Integrated OpsNexAI with payment processing, fraud detection, and settlement services",
         "Configured real-time anomaly detection for transaction failures and latency",
         "Set up Slack alerts with AI-powered root cause analysis for financial transactions",
         "Implemented daily compliance reports for regulatory requirements",
-        "Achieved 95% proactive issue detection before customer impact",
-        "Prevented estimated $500K+ in transaction failures and regulatory fines",
+        "Achieved Evaluation signals proactive issue detection before customer impact",
+        "Prevented estimated Operational context in transaction failures and regulatory fines",
       ],
-      quote: "In fintech, every second of downtime costs money and erodes customer trust. OAAS gives us the visibility and speed we need to maintain our SLA while scaling. The proactive detection has been invaluable.",
+      quote: "In fintech, every second of downtime costs money and erodes customer trust. OpsNexAI gives us the visibility and speed we need to maintain our SLA while scaling. The proactive detection has been invaluable.",
       quoteAuthor: "David Chen",
-      quoteRole: "VP Operations, PaymentFlow",
+      quoteRole: "VP Operations, A representative payments workflow",
     },
   ];
 
@@ -397,7 +397,7 @@ export default function Blog() {
       <section className="py-16 px-4">
         <div className="container max-w-4xl mx-auto mb-8">
           <h2 className="text-3xl font-bold mb-2">Customer Case Studies</h2>
-          <p className="text-lg text-muted-foreground">Real stories from teams transforming their incident response with OAAS</p>
+          <p className="text-lg text-muted-foreground">Real stories from teams transforming their incident response with OpsNexAI</p>
         </div>
       </section>
 
@@ -420,7 +420,7 @@ export default function Blog() {
         <div className="container max-w-2xl mx-auto text-center">
           <h2 className="text-3xl font-bold mb-4">Ready to Write Your Success Story?</h2>
           <p className="text-muted-foreground mb-8">
-            Join hundreds of SMBs already using OAAS to reduce alert fatigue, improve MTTR, and cut operational costs.
+            Join hundreds of SMBs already using OpsNexAI to reduce alert fatigue, improve MTTR, and cut operational costs.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button
@@ -435,7 +435,7 @@ export default function Blog() {
               variant="outline"
               onClick={() => setLocation("/oaas")}
             >
-              Learn About OAAS
+              Learn About OpsNexAI
             </Button>
           </div>
         </div>
@@ -483,7 +483,7 @@ export default function Blog() {
       <section className="py-20 border-t border-accent/10">
         <div className="container max-w-4xl mx-auto px-4 mb-12">
           <h2 className="text-3xl font-bold mb-2">Success Stories</h2>
-          <p className="text-lg text-muted-foreground">Hear from teams using OAAS to transform their observability</p>
+          <p className="text-lg text-muted-foreground">Hear from teams using OpsNexAI to transform their observability</p>
         </div>
         <div className="container max-w-4xl mx-auto px-4">
           <TestimonialsSection />

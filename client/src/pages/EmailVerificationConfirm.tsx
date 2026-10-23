@@ -144,7 +144,7 @@ export default function EmailVerificationConfirm() {
             <div className="space-y-2">
               <h1 className="text-2xl font-bold">Email Verified!</h1>
               <p className="text-muted-foreground">
-                Welcome to OAAS, <span className="font-semibold text-foreground">{userData.name}</span>!
+                Welcome to OpsNexAI, <span className="font-semibold text-foreground">{userData.name}</span>!
               </p>
               <p className="text-sm text-muted-foreground">
                 Your email has been successfully verified. Redirecting to your dashboard...

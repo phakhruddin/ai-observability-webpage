@@ -158,7 +158,7 @@ export function NewsletterSignup({ isOpen, onClose }: NewsletterSignupProps) {
                     <Download className="h-5 w-5 text-accent mt-0.5 flex-shrink-0" />
                     <div>
                       <h4 className="font-semibold text-foreground">AI Observability Strategy</h4>
-                      <p className="text-sm text-muted-foreground">Market analysis & competitive positioning</p>
+                      <p className="text-sm text-muted-foreground">Operational AI observability notes</p>
                     </div>
                   </div>
                 </div>
@@ -181,8 +181,8 @@ export function NewsletterSignup({ isOpen, onClose }: NewsletterSignupProps) {
                   <div className="flex items-start gap-3">
                     <Download className="h-5 w-5 text-accent mt-0.5 flex-shrink-0" />
                     <div>
-                      <h4 className="font-semibold text-foreground">Pricing & ROI Guide</h4>
-                      <p className="text-sm text-muted-foreground">Cost analysis & financial projections</p>
+                      <h4 className="font-semibold text-foreground">AI observability evaluation guide</h4>
+                      <p className="text-sm text-muted-foreground">Questions to bring to an OpsNexAI evaluation</p>
                     </div>
                   </div>
                 </div>
@@ -191,7 +191,7 @@ export function NewsletterSignup({ isOpen, onClose }: NewsletterSignupProps) {
               {/* Privacy Notice */}
               <p className="text-xs text-muted-foreground text-center">
                 We respect your privacy. Unsubscribe anytime. See our{" "}
-                <a href="#" className="text-accent hover:underline">
+                <a href="/contact" className="text-accent hover:underline">
                   Privacy Policy
                 </a>
               </p>

@@ -5,14 +5,14 @@ import { useLocation } from "wouter";
 import { OAASTestimonials } from "@/components/OAASTestimonials";
 
 /**
- * OAAS Product Page
- * 
- * Showcases OAAS (Observability-as-a-Service) as a key product offering
+ * OpsNexAI Product Page
+ *
+ * Showcases OpsNexAI (Observability-as-a-Service) as a key product offering
  * within the OpsNexAI platform. Highlights AI-powered log analysis for SMBs.
- * 
+ *
  * Design: Dark theme with teal accents, professional tech aesthetic
  */
-export default function OAAS() {
+export default function OpsNexAI() {
   const [, setLocation] = useLocation();
 
   return (
@@ -20,7 +20,7 @@ export default function OAAS() {
       {/* Navigation Header */}
       <div className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
         <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-          <h1 className="text-lg font-semibold text-foreground">OAAS</h1>
+          <h1 className="text-lg font-semibold text-foreground">OpsNexAI</h1>
           <Button
             onClick={() => setLocation("/")}
             variant="outline"
@@ -50,13 +50,13 @@ export default function OAAS() {
           </div>
 
           <h1 className="text-5xl md:text-6xl font-bold mb-6 leading-tight">
-            OAAS: AI DevOps Assistant
+            OpsNexAI: AI DevOps Assistant
             <br />
             <span className="text-accent">That Explains Your Logs</span>
           </h1>
 
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Stop drowning in logs. OAAS transforms chaotic log streams into actionable insights, 
+            Stop drowning in logs. OpsNexAI transforms chaotic log streams into actionable insights,
             delivered directly to Slack. No dashboards. No complexity. Just answers.
           </p>
 
@@ -142,16 +142,16 @@ export default function OAAS() {
       {/* Features Section */}
       <section id="features" className="py-20 px-4">
         <div className="container max-w-4xl mx-auto">
-          <h2 className="text-3xl font-bold mb-4 text-center">How OAAS Works</h2>
+          <h2 className="text-3xl font-bold mb-4 text-center">How OpsNexAI Works</h2>
           <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-            OAAS combines pattern recognition, anomaly detection, and AI analysis to transform raw logs into actionable insights.
+            OpsNexAI combines pattern recognition, anomaly detection, and AI analysis to transform raw logs into actionable insights.
           </p>
 
           {/* Feature Image */}
           <div className="mb-12 rounded-lg overflow-hidden border border-border/50">
             <img
               src="https://d2xsxph8kpxj0f.cloudfront.net/310519663368978606/GWgqcpimJSVMFDBDwVraz6/oaas-log-analysis-3aWfYXdtMfAXnGLUU8YYTd.webp"
-              alt="OAAS Log Analysis Workflow"
+              alt="OpsNexAI Log Analysis Workflow"
               className="w-full h-auto"
             />
           </div>
@@ -241,7 +241,7 @@ export default function OAAS() {
           <div className="rounded-lg overflow-hidden border border-border/50 mb-8">
             <img
               src="https://d2xsxph8kpxj0f.cloudfront.net/310519663368978606/GWgqcpimJSVMFDBDwVraz6/oaas-slack-integration-a8c3RLdLWuJGqjUnXzyo3k.webp"
-              alt="OAAS Slack Integration"
+              alt="OpsNexAI Slack Integration"
               className="w-full h-auto"
             />
           </div>
@@ -271,99 +271,26 @@ export default function OAAS() {
         </div>
       </section>
 
-      {/* Pricing Section */}
+      {/* Evaluation paths */}
       <section className="py-20 px-4">
         <div className="container max-w-4xl mx-auto">
-          <h2 className="text-3xl font-bold mb-4 text-center">Simple, Predictable Pricing</h2>
+          <h2 className="text-3xl font-bold mb-4 text-center">Start with the workflow that matters most</h2>
           <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-            No surprise bills. No per-log charges. Just straightforward monthly pricing.
+            OpsNexAI can be evaluated around the traces, agent paths, and operational questions that are most important to your team.
           </p>
-
           <div className="grid md:grid-cols-3 gap-6">
-            <Card className="p-8 border-border/50 bg-background/50">
-              <h3 className="text-lg font-semibold mb-2">Starter</h3>
-              <div className="text-3xl font-bold text-accent mb-4">$29<span className="text-sm text-muted-foreground">/mo</span></div>
-              <ul className="space-y-3 mb-6">
-                <li className="flex items-center gap-2 text-sm">
-                  <CheckCircle className="w-4 h-4 text-accent" />
-                  1 AWS account
-                </li>
-                <li className="flex items-center gap-2 text-sm">
-                  <CheckCircle className="w-4 h-4 text-accent" />
-                  Up to 100GB logs/month
-                </li>
-                <li className="flex items-center gap-2 text-sm">
-                  <CheckCircle className="w-4 h-4 text-accent" />
-                  Daily digest
-                </li>
-                <li className="flex items-center gap-2 text-sm">
-                  <CheckCircle className="w-4 h-4 text-accent" />
-                  Slack alerts
-                </li>
-              </ul>
-              <Button className="w-full bg-accent hover:bg-accent/90 text-background">
-                Get Started
-              </Button>
-            </Card>
-
-            <Card className="p-8 border-accent/50 bg-accent/5 relative">
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 px-3 py-1 bg-accent text-background text-xs font-semibold rounded-full">
-                Most Popular
-              </div>
-              <h3 className="text-lg font-semibold mb-2">Growth</h3>
-              <div className="text-3xl font-bold text-accent mb-4">$99<span className="text-sm text-muted-foreground">/mo</span></div>
-              <ul className="space-y-3 mb-6">
-                <li className="flex items-center gap-2 text-sm">
-                  <CheckCircle className="w-4 h-4 text-accent" />
-                  Unlimited accounts
-                </li>
-                <li className="flex items-center gap-2 text-sm">
-                  <CheckCircle className="w-4 h-4 text-accent" />
-                  Up to 1TB logs/month
-                </li>
-                <li className="flex items-center gap-2 text-sm">
-                  <CheckCircle className="w-4 h-4 text-accent" />
-                  Email digests
-                </li>
-                <li className="flex items-center gap-2 text-sm">
-                  <CheckCircle className="w-4 h-4 text-accent" />
-                  API access
-                </li>
-              </ul>
-              <Button className="w-full bg-accent hover:bg-accent/90 text-background">
-                Get Started
-              </Button>
-            </Card>
-
-            <Card className="p-8 border-border/50 bg-background/50">
-              <h3 className="text-lg font-semibold mb-2">Enterprise</h3>
-              <div className="text-3xl font-bold text-accent mb-4">Custom</div>
-              <ul className="space-y-3 mb-6">
-                <li className="flex items-center gap-2 text-sm">
-                  <CheckCircle className="w-4 h-4 text-accent" />
-                  Unlimited everything
-                </li>
-                <li className="flex items-center gap-2 text-sm">
-                  <CheckCircle className="w-4 h-4 text-accent" />
-                  Dedicated support
-                </li>
-                <li className="flex items-center gap-2 text-sm">
-                  <CheckCircle className="w-4 h-4 text-accent" />
-                  Custom integrations
-                </li>
-                <li className="flex items-center gap-2 text-sm">
-                  <CheckCircle className="w-4 h-4 text-accent" />
-                  SLA guarantee
-                </li>
-              </ul>
-              <Button
-                className="w-full"
-                variant="outline"
-                onClick={() => setLocation("/contact")}
-              >
-                Contact Sales
-              </Button>
-            </Card>
+            {[
+              { title: "Trace and evaluate", text: "Connect a representative LLM workflow and inspect prompts, model calls, tool use, quality, and cost context." },
+              { title: "Operate agents", text: "Map multi-agent handoffs and execution paths so reliability issues have a clear place to start." },
+              { title: "Discuss controls", text: "Review privacy, PII, guardrail, integration, and deployment questions with the OpsNexAI team." },
+            ].map((path) => (
+              <Card key={path.title} className="p-8 border-border/50 bg-background/50">
+                <CheckCircle className="w-5 h-5 text-accent" />
+                <h3 className="text-lg font-semibold mt-5 mb-2">{path.title}</h3>
+                <p className="text-sm leading-6 text-muted-foreground">{path.text}</p>
+                <Button className="mt-6 w-full" variant="outline" onClick={() => setLocation("/contact")}>Talk to the team</Button>
+              </Card>
+            ))}
           </div>
         </div>
       </section>
@@ -376,23 +303,16 @@ export default function OAAS() {
         <div className="container max-w-2xl mx-auto text-center">
           <h2 className="text-3xl font-bold mb-4">Ready to Reduce Alert Noise?</h2>
           <p className="text-muted-foreground mb-8">
-            Start your free trial today. No credit card required. See how OAAS can transform your incident response.
+            Bring a production AI workflow or a multi-agent question. We can help you identify a practical starting point.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button
               size="lg"
               className="bg-accent hover:bg-accent/90 text-background"
-              onClick={() => setLocation("/free-trial")}
-            >
-              Start Free Trial <ArrowRight className="ml-2 w-4 h-4" />
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
               onClick={() => setLocation("/contact")}
             >
-              Schedule Demo
+              Talk to OpsNexAI <ArrowRight className="ml-2 w-4 h-4" />
             </Button>
             <Button
               size="lg"

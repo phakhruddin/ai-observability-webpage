@@ -120,11 +120,11 @@ const comparisonData: ComparisonFeature[] = [
   {
     category: "Cost & Performance",
     feature: "Query Performance",
-    yourPlatform: "80x faster (proprietary DB)",
+    yourPlatform: "Trace-aware query workflows",
     arize: "Standard",
     langsmith: "Standard",
     langfuse: "Standard",
-    braintrust: "80x faster (proprietary DB)",
+    braintrust: "Trace-aware query workflows",
     description: "Speed of querying millions of traces",
   },
 

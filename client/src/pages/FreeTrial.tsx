@@ -18,7 +18,7 @@ const benefits = [
   {
     icon: <Clock className="h-6 w-6 text-accent" />,
     title: "14-Day Free Trial",
-    description: "Full access to all OAAS features. No credit card required.",
+    description: "Explore the available OpsNexAI workflows during a guided evaluation.",
   },
   {
     icon: <Zap className="h-6 w-6 text-accent" />,
@@ -33,7 +33,7 @@ const benefits = [
   {
     icon: <Lock className="h-6 w-6 text-accent" />,
     title: "Enterprise Security",
-    description: "SOC 2 Type II certified with end-to-end encryption.",
+    description: "Privacy-aware controls and guidance for handling operational data.",
   },
   {
     icon: <Users className="h-6 w-6 text-accent" />,
@@ -48,10 +48,10 @@ const benefits = [
 ];
 
 const features = [
-  "Unlimited log ingestion during trial period",
+  "Explore trace and event ingestion with the evaluation workflow",
   "Real-time alerting and anomaly detection",
   "Custom dashboards and visualizations",
-  "Integration with 50+ data sources",
+  "Review available integrations with the OpsNexAI team",
   "Team collaboration and RBAC",
   "API access for automation",
 ];
@@ -74,7 +74,7 @@ export default function FreeTrial() {
               Home
             </a>
             <a href="/oaas" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-              OAAS
+              OpsNexAI
             </a>
             <a href="/contact" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
               Contact
@@ -133,23 +133,9 @@ export default function FreeTrial() {
                 </ul>
               </div>
 
-              {/* Trust Indicators */}
               <Card className="bg-card border-border p-6">
-                <h3 className="font-semibold text-foreground mb-4">Trusted by Teams</h3>
-                <div className="space-y-3">
-                  <div>
-                    <p className="text-sm text-muted-foreground">Active Teams</p>
-                    <p className="text-2xl font-bold text-accent">500+</p>
-                  </div>
-                  <div>
-                    <p className="text-sm text-muted-foreground">Uptime SLA</p>
-                    <p className="text-2xl font-bold text-accent">99.9%</p>
-                  </div>
-                  <div>
-                    <p className="text-sm text-muted-foreground">Customer Rating</p>
-                    <p className="text-2xl font-bold text-accent">4.8/5</p>
-                  </div>
-                </div>
+                <h3 className="font-semibold text-foreground mb-3">Plan your evaluation</h3>
+                <p className="text-sm leading-6 text-muted-foreground">Tell us which AI workflows, tools, and data handling requirements matter most. We will help you identify a focused starting point.</p>
               </Card>
             </div>
 
@@ -181,7 +167,7 @@ export default function FreeTrial() {
             <div>
               <h3 className="font-semibold text-foreground mb-2">How long is the trial?</h3>
               <p className="text-sm text-muted-foreground">
-                Your free trial lasts 14 days with full access to all OAAS features. We'll remind you before it expires.
+                Your free trial lasts 14 days with full access to all OpsNexAI features. We'll remind you before it expires.
               </p>
             </div>
             <div>

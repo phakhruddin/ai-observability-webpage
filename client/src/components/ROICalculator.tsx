@@ -101,7 +101,7 @@ export function ROICalculator() {
             Calculate Your ROI
           </h2>
           <p className="text-lg text-muted-foreground">
-            See how much you can save with OpsNexAI compared to your current observability solution
+            Explore how trace volume and workflow context can shape an observability conversation
           </p>
         </div>
 
@@ -132,11 +132,11 @@ export function ROICalculator() {
 
           {/* ROI Metrics Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-            {/* Current Tool Cost */}
+            {/* Current context to assess */}
             <div className="p-6 rounded-lg bg-background/50 border border-border">
               <div className="flex items-center gap-3 mb-3">
                 <DollarSign className="w-5 h-5 text-muted-foreground" />
-                <h3 className="font-semibold text-foreground">Current Tool Cost</h3>
+                <h3 className="font-semibold text-foreground">Current context to assess</h3>
               </div>
               <p className="text-3xl font-bold text-foreground mb-2">
                 {formatCurrency(roi.currentToolCost)}
@@ -144,11 +144,11 @@ export function ROICalculator() {
               <p className="text-xs text-muted-foreground">per month</p>
             </div>
 
-            {/* OpsNexAI Cost */}
+            {/* OpsNexAI approach */}
             <div className="p-6 rounded-lg bg-background/50 border border-border">
               <div className="flex items-center gap-3 mb-3">
                 <Zap className="w-5 h-5 text-accent" />
-                <h3 className="font-semibold text-foreground">OpsNexAI Cost</h3>
+                <h3 className="font-semibold text-foreground">OpsNexAI approach</h3>
               </div>
               <p className="text-3xl font-bold text-accent mb-2">
                 {formatCurrency(roi.opsnexaiCost)}
@@ -156,11 +156,11 @@ export function ROICalculator() {
               <p className="text-xs text-muted-foreground">per month</p>
             </div>
 
-            {/* Monthly Savings */}
+            {/* Questions to explore */}
             <div className="p-6 rounded-lg bg-accent/10 border border-accent/30">
               <div className="flex items-center gap-3 mb-3">
                 <TrendingUp className="w-5 h-5 text-accent" />
-                <h3 className="font-semibold text-foreground">Monthly Savings</h3>
+                <h3 className="font-semibold text-foreground">Questions to explore</h3>
               </div>
               <p className="text-3xl font-bold text-accent mb-2">
                 {formatCurrency(roi.monthlySavings)}
@@ -168,11 +168,11 @@ export function ROICalculator() {
               <p className="text-xs text-muted-foreground">per month</p>
             </div>
 
-            {/* Annual Savings */}
+            {/* Workflow focus */}
             <div className="p-6 rounded-lg bg-accent/10 border border-accent/30">
               <div className="flex items-center gap-3 mb-3">
                 <Clock className="w-5 h-5 text-accent" />
-                <h3 className="font-semibold text-foreground">Annual Savings</h3>
+                <h3 className="font-semibold text-foreground">Workflow focus</h3>
               </div>
               <p className="text-3xl font-bold text-accent mb-2">
                 {formatCurrency(roi.annualSavings)}

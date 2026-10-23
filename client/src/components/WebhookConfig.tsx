@@ -149,7 +149,7 @@ export function WebhookConfig({ onSave, initialConfig }: WebhookConfigProps) {
               <p className="text-xs text-red-400 mt-1">{urlValidation.error}</p>
             )}
             <p className="text-xs text-muted-foreground mt-2">
-              OAAS will send POST requests with alert data to this URL
+              OpsNexAI will send POST requests with alert data to this URL
             </p>
           </div>
 

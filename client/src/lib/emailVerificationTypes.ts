@@ -88,7 +88,7 @@ export function generateVerificationEmail(
 
   return {
     to: email,
-    subject: "Verify Your Email - OAAS Free Trial",
+    subject: "Verify Your Email - OpsNexAI Free Trial",
     verificationLink,
     verificationCode,
     expiresIn: "24 hours",
@@ -127,7 +127,7 @@ export function formatVerificationEmailHTML(
           </div>
           <div class="content">
             <p>Hi ${userName},</p>
-            <p>Thank you for signing up for OAAS! To complete your free trial setup, please verify your email address.</p>
+            <p>Thank you for signing up for OpsNexAI! To complete your free trial setup, please verify your email address.</p>
             
             <p><strong>Your verification code:</strong></p>
             <div class="verification-code">${email.verificationCode}</div>
@@ -139,10 +139,10 @@ export function formatVerificationEmailHTML(
             
             <p>This link will expire in <span class="expires">${email.expiresIn}</span>.</p>
             
-            <p>If you didn't sign up for OAAS, you can safely ignore this email.</p>
+            <p>If you didn't sign up for OpsNexAI, you can safely ignore this email.</p>
             
             <div class="footer">
-              <p>© 2026 OAAS. All rights reserved.</p>
+              <p>© 2026 OpsNexAI. All rights reserved.</p>
               <p>This is an automated message, please do not reply to this email.</p>
             </div>
           </div>
@@ -162,7 +162,7 @@ export function formatVerificationEmailPlainText(
   return `
 Hi ${userName},
 
-Thank you for signing up for OAAS! To complete your free trial setup, please verify your email address.
+Thank you for signing up for OpsNexAI! To complete your free trial setup, please verify your email address.
 
 Your verification code: ${email.verificationCode}
 
@@ -171,10 +171,10 @@ ${email.verificationLink}
 
 This link will expire in ${email.expiresIn}.
 
-If you didn't sign up for OAAS, you can safely ignore this email.
+If you didn't sign up for OpsNexAI, you can safely ignore this email.
 
 ---
-© 2026 OAAS. All rights reserved.
+© 2026 OpsNexAI. All rights reserved.
 This is an automated message, please do not reply to this email.
   `.trim();
 }

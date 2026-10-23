@@ -100,7 +100,7 @@ export function SignatureVerificationTester({ secretKey = "" }: SignatureVerific
         {/* Info */}
         <div className="p-3 rounded-lg bg-blue-500/10 border border-blue-500/30">
           <p className="text-xs text-blue-400">
-            Use this tool to verify webhook signatures received from OAAS. Paste the webhook
+            Use this tool to verify webhook signatures received from OpsNexAI. Paste the webhook
             payload and the signature header to test verification.
           </p>
         </div>

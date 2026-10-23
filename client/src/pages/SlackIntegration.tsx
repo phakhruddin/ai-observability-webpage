@@ -12,7 +12,7 @@ import { Footer } from "@/components/Footer";
 /**
  * Slack Integration Page
  * 
- * Comprehensive guide for connecting OAAS to Slack workspace:
+ * Comprehensive guide for connecting OpsNexAI to Slack workspace:
  * - Step-by-step bot setup
  * - Channel configuration
  * - Notification customization
@@ -49,7 +49,7 @@ export default function SlackIntegration() {
               <a className="text-sm text-muted-foreground hover:text-accent transition-colors">Home</a>
             </Link>
             <Link href="/oaas">
-              <a className="text-sm text-muted-foreground hover:text-accent transition-colors">OAAS</a>
+              <a className="text-sm text-muted-foreground hover:text-accent transition-colors">OpsNexAI</a>
             </Link>
             <Link href="/integration-guides">
               <a className="text-sm text-muted-foreground hover:text-accent transition-colors">Guides</a>
@@ -92,7 +92,7 @@ export default function SlackIntegration() {
             <div>
               <h1 className="text-4xl font-bold text-foreground mb-2">Slack Integration Guide</h1>
               <p className="text-lg text-muted-foreground">
-                Connect OAAS to your Slack workspace for real-time alerts and notifications
+                Connect OpsNexAI to your Slack workspace for real-time alerts and notifications
               </p>
             </div>
           </div>
@@ -151,7 +151,7 @@ export default function SlackIntegration() {
           <VideoPlayer
             videoUrl="/manus-storage/slack-integration-walkthrough_bfb8a226.mp4"
             title="Slack Integration Setup - 5 Minutes"
-            description="Watch this step-by-step video to learn how to connect your Slack workspace to OAAS for real-time alerts and notifications."
+            description="Watch this step-by-step video to learn how to connect your Slack workspace to OpsNexAI for real-time alerts and notifications."
             duration="5:00"
           />
         </div>
@@ -217,13 +217,13 @@ export default function SlackIntegration() {
             </a>
 
             <a
-              href="https://docs.oaas.io/slack"
+              href="/integration-guides"
               target="_blank"
               rel="noopener noreferrer"
               className="p-4 rounded-lg bg-background/50 border border-border/50 hover:border-accent/50 transition-colors"
             >
               <h3 className="font-semibold text-foreground mb-1 flex items-center gap-2">
-                OAAS Documentation
+                Integration guides
                 <ExternalLink className="w-4 h-4" />
               </h3>
               <p className="text-sm text-muted-foreground">
@@ -232,28 +232,28 @@ export default function SlackIntegration() {
             </a>
 
             <a
-              href="#"
+              href="/contact"
               className="p-4 rounded-lg bg-background/50 border border-border/50 hover:border-accent/50 transition-colors"
             >
               <h3 className="font-semibold text-foreground mb-1 flex items-center gap-2">
                 <Download className="w-4 h-4" />
-                Download PDF Guide
+                Discuss an integration
               </h3>
               <p className="text-sm text-muted-foreground">
-                Save this guide for offline reference
+                Talk with the OpsNexAI team about your setup
               </p>
             </a>
 
             <a
-              href="#"
+              href="/contact"
               className="p-4 rounded-lg bg-background/50 border border-border/50 hover:border-accent/50 transition-colors"
             >
               <h3 className="font-semibold text-foreground mb-1 flex items-center gap-2">
-                Video Tutorial
+                Implementation questions
                 <ExternalLink className="w-4 h-4" />
               </h3>
               <p className="text-sm text-muted-foreground">
-                Watch a 5-minute setup walkthrough
+                Contact us for guidance on your first workflow
               </p>
             </a>
           </div>

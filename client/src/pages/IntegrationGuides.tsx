@@ -7,9 +7,9 @@ import { useLocation } from "wouter";
 import { toast } from "sonner";
 
 /**
- * OAAS Integration Guides
+ * OpsNexAI Integration Guides
  * 
- * Comprehensive documentation for integrating OAAS with:
+ * Comprehensive documentation for integrating OpsNexAI with:
  * - AWS CloudWatch
  * - Kubernetes
  * - Container logs (Docker, etc.)
@@ -71,7 +71,7 @@ export default function IntegrationGuides() {
         <div className="container max-w-4xl mx-auto">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">Integration Guides</h1>
           <p className="text-xl text-muted-foreground">
-            Get OAAS up and running in minutes. Choose your log source and follow the step-by-step guide.
+            Get OpsNexAI up and running in minutes. Choose your log source and follow the step-by-step guide.
           </p>
         </div>
       </section>
@@ -104,7 +104,7 @@ export default function IntegrationGuides() {
               <Card className="p-6 bg-card border-accent/20">
                 <h2 className="text-2xl font-bold mb-4">AWS CloudWatch Integration</h2>
                 <p className="text-muted-foreground mb-6">
-                  Connect your CloudWatch log groups to OAAS for AI-powered log analysis and alerting.
+                  Connect your CloudWatch log groups to OpsNexAI for AI-powered log analysis and alerting.
                 </p>
 
                 <div className="space-y-6">
@@ -115,7 +115,7 @@ export default function IntegrationGuides() {
                       Create IAM User
                     </h3>
                     <p className="text-muted-foreground mb-4">
-                      Create an IAM user with CloudWatch Logs read permissions for OAAS to access your logs.
+                      Create an IAM user with CloudWatch Logs read permissions for OpsNexAI to access your logs.
                     </p>
                     <CodeBlock
                       language="json"
@@ -141,10 +141,10 @@ export default function IntegrationGuides() {
                   <div>
                     <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
                       <span className="flex items-center justify-center w-8 h-8 rounded-full bg-accent text-background font-bold">2</span>
-                      Add AWS Credentials to OAAS
+                      Add AWS Credentials to OpsNexAI
                     </h3>
                     <p className="text-muted-foreground mb-4">
-                      Go to OAAS Settings → Integrations → CloudWatch and enter your AWS credentials.
+                      Go to OpsNexAI Settings → Integrations → CloudWatch and enter your AWS credentials.
                     </p>
                     <div className="bg-black/50 p-4 rounded-lg border border-accent/20">
                       <p className="text-sm text-muted-foreground mb-3">Required fields:</p>
@@ -172,7 +172,7 @@ export default function IntegrationGuides() {
                       Select Log Groups
                     </h3>
                     <p className="text-muted-foreground mb-4">
-                      Choose which CloudWatch log groups to monitor. OAAS will start analyzing logs in real-time.
+                      Choose which CloudWatch log groups to monitor. OpsNexAI will start analyzing logs in real-time.
                     </p>
                     <CodeBlock
                       language="bash"
@@ -209,7 +209,7 @@ export default function IntegrationGuides() {
               <Card className="p-6 bg-card border-accent/20">
                 <h2 className="text-2xl font-bold mb-4">Kubernetes Integration</h2>
                 <p className="text-muted-foreground mb-6">
-                  Deploy OAAS agent to your Kubernetes cluster to collect and analyze container logs.
+                  Deploy OpsNexAI agent to your Kubernetes cluster to collect and analyze container logs.
                 </p>
 
                 <div className="space-y-6">
@@ -217,17 +217,17 @@ export default function IntegrationGuides() {
                   <div>
                     <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
                       <span className="flex items-center justify-center w-8 h-8 rounded-full bg-accent text-background font-bold">1</span>
-                      Create OAAS API Token
+                      Create OpsNexAI API Token
                     </h3>
                     <p className="text-muted-foreground mb-4">
-                      Generate an API token from your OAAS dashboard to authenticate the agent.
+                      Generate an API token from your OpsNexAI dashboard to authenticate the agent.
                     </p>
                     <CodeBlock
                       language="bash"
-                      code={`# Get your API token from OAAS Dashboard
+                      code={`# Get your API token from OpsNexAI Dashboard
 # Settings → API Tokens → Create New Token
 
-export OAAS_API_TOKEN="your-api-token-here"`}
+export OpsNexAI_API_TOKEN="your-api-token-here"`}
                     />
                   </div>
 
@@ -235,10 +235,10 @@ export OAAS_API_TOKEN="your-api-token-here"`}
                   <div>
                     <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
                       <span className="flex items-center justify-center w-8 h-8 rounded-full bg-accent text-background font-bold">2</span>
-                      Deploy OAAS Agent
+                      Deploy OpsNexAI Agent
                     </h3>
                     <p className="text-muted-foreground mb-4">
-                      Deploy the OAAS agent as a DaemonSet to collect logs from all nodes.
+                      Deploy the OpsNexAI agent as a DaemonSet to collect logs from all nodes.
                     </p>
                     <CodeBlock
                       language="yaml"
@@ -260,12 +260,12 @@ spec:
       - name: oaas-agent
         image: opsnexai/oaas-agent:latest
         env:
-        - name: OAAS_API_TOKEN
+        - name: OpsNexAI_API_TOKEN
           valueFrom:
             secretKeyRef:
               name: oaas-credentials
               key: api-token
-        - name: OAAS_ENDPOINT
+        - name: OpsNexAI_ENDPOINT
           value: "https://api.opsnexai.com"
         volumeMounts:
         - name: varlog
@@ -306,7 +306,7 @@ spec:
                       Verify Deployment
                     </h3>
                     <p className="text-muted-foreground mb-4">
-                      Check that the OAAS agent is running on all nodes.
+                      Check that the OpsNexAI agent is running on all nodes.
                     </p>
                     <CodeBlock
                       language="bash"
@@ -336,17 +336,17 @@ kubectl logs -n kube-system -l app=oaas-agent --tail=50
                   <div>
                     <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
                       <span className="flex items-center justify-center w-8 h-8 rounded-full bg-accent text-background font-bold">1</span>
-                      Install OAAS Collector
+                      Install OpsNexAI Collector
                     </h3>
                     <p className="text-muted-foreground mb-4">
-                      Install the OAAS log collector on your host machine or as a container.
+                      Install the OpsNexAI log collector on your host machine or as a container.
                     </p>
                     <CodeBlock
                       language="bash"
                       code={`# Install via Docker
 docker run -d \\
   --name oaas-collector \\
-  -e OAAS_API_TOKEN=your-api-token \\
+  -e OpsNexAI_API_TOKEN=your-api-token \\
   -v /var/run/docker.sock:/var/run/docker.sock \\
   opsnexai/oaas-collector:latest`}
                     />
@@ -359,7 +359,7 @@ docker run -d \\
                       Configure Docker Logging Driver
                     </h3>
                     <p className="text-muted-foreground mb-4">
-                      Update your Docker daemon configuration to send logs to OAAS.
+                      Update your Docker daemon configuration to send logs to OpsNexAI.
                     </p>
                     <CodeBlock
                       language="json"
@@ -381,7 +381,7 @@ docker run -d \\
                       Docker Compose Setup
                     </h3>
                     <p className="text-muted-foreground mb-4">
-                      Add OAAS collector service to your Docker Compose file.
+                      Add OpsNexAI collector service to your Docker Compose file.
                     </p>
                     <CodeBlock
                       language="yaml"
@@ -391,8 +391,8 @@ services:
   oaas-collector:
     image: opsnexai/oaas-collector:latest
     environment:
-      OAAS_API_TOKEN: \${OAAS_API_TOKEN}
-      OAAS_ENDPOINT: https://api.opsnexai.com
+      OpsNexAI_API_TOKEN: \${OpsNexAI_API_TOKEN}
+      OpsNexAI_ENDPOINT: https://api.opsnexai.com
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     restart: always
@@ -414,7 +414,7 @@ services:
                       Verify Log Collection
                     </h3>
                     <p className="text-muted-foreground mb-4">
-                      Check that logs are being collected and sent to OAAS.
+                      Check that logs are being collected and sent to OpsNexAI.
                     </p>
                     <CodeBlock
                       language="bash"
@@ -424,7 +424,7 @@ docker logs oaas-collector
 # View collected containers
 docker ps --filter label=service
 
-# Expected: Logs appearing in OAAS dashboard within 1-2 minutes`}
+# Expected: Logs appearing in OpsNexAI dashboard within 1-2 minutes`}
                     />
                   </div>
                 </div>
@@ -436,7 +436,7 @@ docker ps --filter label=service
               <Card className="p-6 bg-card border-accent/20">
                 <h2 className="text-2xl font-bold mb-4">Slack Integration</h2>
                 <p className="text-muted-foreground mb-6">
-                  Connect OAAS to your Slack workspace for real-time alerts and notifications.
+                  Connect OpsNexAI to your Slack workspace for real-time alerts and notifications.
                 </p>
                 <Button
                   size="lg"

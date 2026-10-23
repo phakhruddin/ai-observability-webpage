@@ -323,7 +323,7 @@ export function updatePersonalizationSettings(
 }
 
 /**
- * Export user data (for GDPR compliance)
+ * Export user data for profile portability
  */
 export function exportUserData(preferences: UserPreferences): string {
   return JSON.stringify(preferences, null, 2);

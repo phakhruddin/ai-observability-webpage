@@ -1,518 +1,281 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { ArrowRight, TrendingUp, Users, Zap } from "lucide-react";
-import { useState, useEffect } from "react";
-import { trackPageView, trackCTAClick, trackFeatureInteraction, trackModalOpen } from "@/lib/analytics";
-import { AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, LineChart, Line } from "recharts";
-import { FeatureComparisonModal } from "@/components/FeatureComparisonModal";
-
+import {
+  Activity,
+  ArrowRight,
+  Bot,
+  Check,
+  CircleDollarSign,
+  Eye,
+  GitBranch,
+  LockKeyhole,
+  MessageSquareText,
+  Network,
+  Play,
+  ScanSearch,
+  ShieldCheck,
+  Sparkles,
+  Workflow,
+} from "lucide-react";
 import { Footer } from "@/components/Footer";
 import { InteractiveDemo } from "@/components/InteractiveDemo";
-import { ROICalculator } from "@/components/ROICalculator";
-import { NewsletterSignup } from "@/components/NewsletterSignup";
+import { trackCTAClick } from "@/lib/analytics";
 
-/**
- * Design Philosophy: Data-Driven Elegance
- * - Deep navy background with vibrant teal accents
- * - Asymmetric layout with alternating text/visualization
- * - Generous whitespace and micro-interactions
- * - Typography: Geist for headlines, Inter for body
- */
-
-const marketData = [
-  { year: 2024, value: 2.3, llm: 0.8, agent: 0.5, traditional: 1.0 },
-  { year: 2025, value: 2.9, llm: 1.2, agent: 0.8, traditional: 0.9 },
-  { year: 2026, value: 3.35, llm: 1.5, agent: 1.2, traditional: 0.65 },
-];
-
-const pricingData = [
-  { tier: "Developer", price: "Free", users: "Individual", features: "Basic tracing" },
-  { tier: "Professional", price: "$500-2K", users: "5-50 person", features: "Advanced features" },
-  { tier: "Enterprise", price: "$10K+", users: "Large org", features: "Full suite" },
-];
-
-const competitiveData = [
-  { name: "Arize", enterprise: 9, developer: 7, market: 35 },
-  { name: "LangSmith", enterprise: 8, developer: 9, market: 25 },
-  { name: "Langfuse", enterprise: 6, developer: 8, market: 20 },
-  { name: "Braintrust", enterprise: 8, developer: 8, market: 20 },
-];
-
-const featureCategories = [
+const capabilities = [
   {
-    title: "Trace-Level Evaluation",
-    description: "LLM-as-a-Judge scoring for hallucination detection, relevance, and safety assessment",
-    icon: "🔍",
+    icon: GitBranch,
+    title: "Trace-level evaluation",
+    description: "Follow an AI request across prompts, model calls, retrieval, tools, and decisions so quality issues have a useful starting point.",
   },
   {
-    title: "Context Graphs",
-    description: "Visualize agent decision flows, tool interactions, and reasoning chains",
-    icon: "🔗",
+    icon: Network,
+    title: "Context graphs for agents",
+    description: "Map agent handoffs, tool calls, dependencies, and execution context in one view instead of piecing together disconnected logs.",
   },
   {
-    title: "Cost Attribution",
-    description: "Granular cost tracking per user, feature, and model with optimization recommendations",
-    icon: "💰",
+    icon: CircleDollarSign,
+    title: "Cost attribution",
+    description: "Connect model usage and execution context to teams, features, workflows, or customers so cost conversations have operational context.",
   },
   {
-    title: "Prompt Management",
-    description: "Version control, A/B testing, and integrated evaluation for production prompts",
-    icon: "📝",
+    icon: MessageSquareText,
+    title: "Prompt management and evaluation",
+    description: "Keep prompt versions, evaluations, and production observations close enough to compare changes with the behavior they produce.",
   },
   {
-    title: "Real-time Guardrailing",
-    description: "Block harmful outputs and prevent failures before they reach users",
-    icon: "🛡️",
+    icon: ShieldCheck,
+    title: "Real-time guardrails",
+    description: "Create a point of control for risky inputs, outputs, and actions as AI moves from experimentation into user-facing workflows.",
   },
   {
-    title: "Privacy-First Architecture",
-    description: "PII masking, local-first tracing, and compliance-ready audit trails",
-    icon: "🔐",
+    icon: LockKeyhole,
+    title: "Privacy and PII controls",
+    description: "Choose how sensitive fields are handled in traces and evaluations with privacy-aware controls for operational data.",
+  },
+  {
+    icon: Activity,
+    title: "Performance analytics",
+    description: "See latency, errors, throughput, quality signals, and cost together so teams can prioritize the next reliability improvement.",
+  },
+  {
+    icon: Bot,
+    title: "Multi-agent operations",
+    description: "Operate systems where multiple agents collaborate, delegate, and call tools without losing the thread of what happened.",
   },
 ];
 
-const roadmapPhases = [
-  { quarter: "Q1", title: "MVP & Market Entry", items: ["Core tracing", "Basic evaluation", "Dashboards"] },
-  { quarter: "Q2", title: "Developer Experience", items: ["SDKs", "Integrations", "Documentation"] },
-  { quarter: "Q3", title: "Enterprise Features", items: ["SAML", "Audit logs", "Advanced alerting"] },
-  { quarter: "Q4", title: "Differentiation", items: ["Real-time guardrailing", "Privacy features", "Multi-agent support"] },
+const problems = [
+  "A passing uptime check can hide an agent that chose the wrong tool, lost context, or returned an unsafe answer.",
+  "A provider invoice can show spend, but not which workflow, prompt, retry, or agent decision created it.",
+  "Disconnected logs make it difficult to explain why a production response changed after a prompt or model update.",
 ];
 
-function AnimatedCounter({ end, duration = 1500 }: { end: number; duration?: number }) {
-  const [count, setCount] = useState(0);
+const useCases = [
+  { label: "Customer-facing copilots", description: "Trace answer quality, retrieval context, and guardrail decisions before they become support tickets." },
+  { label: "Agentic workflows", description: "Understand delegation, tool calls, retries, and handoffs across a multi-step execution." },
+  { label: "AI platform teams", description: "Give application, infrastructure, and security teams a shared operational view of AI behavior." },
+  { label: "Model and prompt teams", description: "Compare evaluations and production traces when changing prompts, models, or routing logic." },
+];
 
-  useEffect(() => {
-    let startTime: number;
-    const animate = (currentTime: number) => {
-      if (!startTime) startTime = currentTime;
-      const elapsed = currentTime - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      setCount(Math.floor(end * progress));
-      if (progress < 1) requestAnimationFrame(animate);
-    };
-    requestAnimationFrame(animate);
-  }, [end, duration]);
-
-  return <span>{count}</span>;
-}
+const steps = [
+  { number: "01", title: "Instrument", description: "Connect the applications, model calls, tools, and workflows you need to understand." },
+  { number: "02", title: "Observe", description: "Follow requests and agent context across the full execution path." },
+  { number: "03", title: "Evaluate", description: "Apply quality, cost, performance, privacy, and safety signals to real traces." },
+  { number: "04", title: "Act", description: "Route issues to the people and controls that can improve the next execution." },
+];
 
 export default function Home() {
-  const [isComparisonModalOpen, setIsComparisonModalOpen] = useState(false);
-  const [isNewsletterOpen, setIsNewsletterOpen] = useState(false);
+  const [activeCapability, setActiveCapability] = useState(0);
+  const active = capabilities[activeCapability];
+  const ActiveIcon = active.icon;
+
+  const goToContact = (label: string) => {
+    trackCTAClick(label, "/contact");
+    window.location.href = "/contact";
+  };
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      {/* Header with Logo */}
-      <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-50">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
+      <header className="sticky top-0 z-50 border-b border-border/70 bg-background/90 backdrop-blur-xl">
+        <div className="container flex items-center justify-between py-4">
+          <a href="#top" className="flex items-center gap-3" aria-label="OpsNexAI home">
             <img
               src="https://d2xsxph8kpxj0f.cloudfront.net/310519663368978606/GWgqcpimJSVMFDBDwVraz6/opsnexai-logo-HLgEBJHg8vYg8ucjYTDx3j.webp"
-              alt="OpsNexAI Logo"
-              className="h-10 w-auto"
+              alt="OpsNexAI"
+              className="h-9 w-auto"
             />
-          </div>
-          <nav className="hidden md:flex gap-8">
-            <a href="#features" className="text-sm text-muted-foreground hover:text-accent transition-colors">Features</a>
-            <a href="#comparison" className="text-sm text-muted-foreground hover:text-accent transition-colors">Comparison</a>
-
-            <a href="#pricing" className="text-sm text-muted-foreground hover:text-accent transition-colors">Pricing</a>
-            <a href="/oaas" className="text-sm text-muted-foreground hover:text-accent transition-colors">OAAS</a>
-            <a href="/blog" className="text-sm text-muted-foreground hover:text-accent transition-colors">Blog</a>
-            <a href="/free-trial" className="text-sm text-muted-foreground hover:text-accent transition-colors">Free Trial</a>
-            <a href="/contact" className="text-sm text-muted-foreground hover:text-accent transition-colors">Contact</a>
+            <span className="hidden text-sm font-semibold tracking-wide text-muted-foreground sm:inline">AI observability</span>
+          </a>
+          <nav aria-label="Primary navigation" className="hidden items-center gap-7 lg:flex">
+            <a href="#capabilities" className="text-sm text-muted-foreground transition-colors hover:text-accent">Capabilities</a>
+            <a href="#how-it-works" className="text-sm text-muted-foreground transition-colors hover:text-accent">How it works</a>
+            <a href="#use-cases" className="text-sm text-muted-foreground transition-colors hover:text-accent">Use cases</a>
+            <a href="#insights" className="text-sm text-muted-foreground transition-colors hover:text-accent">Insights</a>
           </nav>
-          <Button
-            size="sm"
-            className="bg-accent text-accent-foreground hover:opacity-90"
-            onClick={() => {
-              trackCTAClick('Get Started Button', '/contact');
-              const contactPage = document.querySelector('a[href="/contact"]') as HTMLAnchorElement;
-              if (contactPage) {
-                window.location.href = '/contact';
-              }
-            }}
-          >
-            Get Started
+          <Button onClick={() => goToContact("Header contact CTA")} size="sm" className="bg-accent text-accent-foreground hover:bg-accent/90">
+            Talk to the team <ArrowRight className="h-4 w-4" />
           </Button>
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section className="relative overflow-hidden pt-20 pb-32">
-        <div
-          className="absolute inset-0 opacity-40"
-          style={{
-            backgroundImage: `url('https://d2xsxph8kpxj0f.cloudfront.net/310519663368978606/GWgqcpimJSVMFDBDwVraz6/hero-background-WWrwgMERF55zewg286Z5bu.webp')`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
-        />
-        <div className="relative container mx-auto px-4">
-          <div className="max-w-3xl">
-            <h1 className="text-6xl font-bold mb-6 leading-tight">
-              The AI Observability Platform
-            </h1>
-            <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-              As organizations transition from experimental AI deployments to production agentic systems, the demand for sophisticated observability tools is accelerating. The market is poised for rapid growth, with significant opportunities for differentiated platforms.
-            </p>
-            <div className="flex gap-4">
-              <Button
-                size="lg"
-                className="bg-accent text-accent-foreground hover:opacity-90"
-                onClick={() => {
-                  trackCTAClick('Explore Strategy Button', '#comparison');
-                  const comparisonSection = document.getElementById('comparison');
-                  if (comparisonSection) {
-                    comparisonSection.scrollIntoView({ behavior: 'smooth' });
-                  }
-                }}
-              >
-                Explore Strategy <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                onClick={() => {
-                  trackCTAClick('View Market Data Button', '#market-data');
-                  const marketSection = document.getElementById('market-data');
-                  if (marketSection) {
-                    marketSection.scrollIntoView({ behavior: 'smooth' });
-                  }
-                }}
-              >
-                View Market Data
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Core Features */}
-      <section id="market-data" className="py-20 bg-card">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-            <Card className="bg-secondary p-8 border-border">
-              <div className="flex items-start justify-between mb-4">
-                <div>
-                  <p className="text-muted-foreground text-sm mb-2">Market Size (2025)</p>
-                  <p className="text-4xl font-bold text-accent">$2.9B</p>
-                </div>
-                <TrendingUp className="h-8 w-8 text-accent opacity-20" />
+      <main id="top">
+        <section className="relative overflow-hidden border-b border-border/60 py-20 sm:py-28">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_12%_15%,rgba(29,211,187,0.14),transparent_32%),radial-gradient(circle_at_90%_10%,rgba(70,110,255,0.15),transparent_28%)]" />
+          <div className="container relative grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
+            <div className="max-w-3xl">
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/10 px-3 py-1.5 text-sm text-accent">
+                <Sparkles className="h-4 w-4" /> Built for production AI systems
               </div>
-              <p className="text-sm text-muted-foreground">Growing at 11.5% CAGR</p>
-            </Card>
-
-            <Card className="bg-secondary p-8 border-border">
-              <div className="flex items-start justify-between mb-4">
-                <div>
-                  <p className="text-muted-foreground text-sm mb-2">Projected (2026)</p>
-                  <p className="text-4xl font-bold text-accent">$3.35B</p>
-                </div>
-                <Zap className="h-8 w-8 text-accent opacity-20" />
-              </div>
-              <p className="text-sm text-muted-foreground">+15% year-over-year</p>
-            </Card>
-
-            <Card className="bg-secondary p-8 border-border">
-              <div className="flex items-start justify-between mb-4">
-                <div>
-                  <p className="text-muted-foreground text-sm mb-2">Market Opportunity</p>
-                  <p className="text-4xl font-bold text-accent">$150-330M</p>
-                </div>
-                <Users className="h-8 w-8 text-accent opacity-20" />
-              </div>
-              <p className="text-sm text-muted-foreground">5-10% market capture potential</p>
-            </Card>
-          </div>
-
-          <div className="bg-secondary rounded-lg p-8 border border-border">
-            <h2 className="text-3xl font-bold mb-8">Market Growth Trajectory</h2>
-            <ResponsiveContainer width="100%" height={400}>
-              <AreaChart data={marketData}>
-                <defs>
-                  <linearGradient id="colorLLM" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="var(--color-chart-3)" stopOpacity={0.8} />
-                    <stop offset="95%" stopColor="var(--color-chart-3)" stopOpacity={0} />
-                  </linearGradient>
-                  <linearGradient id="colorAgent" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="var(--color-chart-4)" stopOpacity={0.8} />
-                    <stop offset="95%" stopColor="var(--color-chart-4)" stopOpacity={0} />
-                  </linearGradient>
-                  <linearGradient id="colorTraditional" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="var(--color-chart-5)" stopOpacity={0.8} />
-                    <stop offset="95%" stopColor="var(--color-chart-5)" stopOpacity={0} />
-                  </linearGradient>
-                </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
-                <XAxis dataKey="year" stroke="var(--color-muted-foreground)" />
-                <YAxis stroke="var(--color-muted-foreground)" label={{ value: "Market Size ($B)", angle: -90, position: "insideLeft" }} />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: "var(--color-card)",
-                    border: "1px solid var(--color-border)",
-                    borderRadius: "0.5rem",
-                  }}
-                />
-                <Legend />
-                <Area type="monotone" dataKey="llm" stackId="1" stroke="var(--color-chart-3)" fillOpacity={1} fill="url(#colorLLM)" name="LLM Observability" />
-                <Area type="monotone" dataKey="agent" stackId="1" stroke="var(--color-chart-4)" fillOpacity={1} fill="url(#colorAgent)" name="Agent Observability" />
-                <Area type="monotone" dataKey="traditional" stackId="1" stroke="var(--color-chart-5)" fillOpacity={1} fill="url(#colorTraditional)" name="Traditional Observability" />
-              </AreaChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-      </section>
-
-      {/* Competitive Landscape */}
-      <section id="comparison" className="py-20">
-        <div className="container mx-auto px-4">
-          <h2 className="text-4xl font-bold mb-4">Competitive Landscape</h2>
-          <p className="text-lg text-muted-foreground mb-12 max-w-2xl">
-            The market features four major players with distinct positioning. Each has strengths, but significant gaps remain for differentiation.
-          </p>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            <div className="bg-card rounded-lg p-8 border border-border">
-              <div className="flex items-center justify-between mb-6">
-                <h3 className="text-2xl font-bold">Platform Comparison</h3>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => setIsComparisonModalOpen(true)}
-                  className="text-accent border-accent hover:bg-accent/10"
-                >
-                  View Full Matrix
+              <h1 className="max-w-3xl text-5xl font-bold leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl">
+                AI observability for reliable LLM applications and multi-agent systems.
+              </h1>
+              <p className="mt-7 max-w-2xl text-lg leading-8 text-muted-foreground sm:text-xl">
+                Trace decisions, detect failures, control cost, and apply guardrails as AI moves from prototype to production.
+              </p>
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+                <Button size="lg" onClick={() => goToContact("Hero contact CTA")} className="bg-accent text-accent-foreground hover:bg-accent/90">
+                  Discuss your AI stack <ArrowRight className="h-4 w-4" />
                 </Button>
+                <a href="#how-it-works">
+                  <Button size="lg" variant="outline" className="w-full gap-2 sm:w-auto">
+                    See how it works <Play className="h-4 w-4" />
+                  </Button>
+                </a>
               </div>
-              <div className="space-y-4">
-                {[
-                  { name: "Arize", focus: "Enterprise ML/CV + LLM", strength: "Context graphs, ADB" },
-                  { name: "LangSmith", focus: "LangChain Ecosystem", strength: "Native integration" },
-                  { name: "Langfuse", focus: "Open-source, Self-hostable", strength: "Lightweight, transparent" },
-                  { name: "Braintrust", focus: "Performance-first", strength: "80x faster queries" },
-                ].map((platform) => (
-                  <div key={platform.name} className="border-l-2 border-accent pl-4 py-2">
-                    <p className="font-semibold text-foreground">{platform.name}</p>
-                    <p className="text-sm text-muted-foreground">{platform.focus}</p>
-                    <p className="text-sm text-accent">✓ {platform.strength}</p>
-                  </div>
+              <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
+                {['Trace the full execution path', 'Evaluate behavior in context', 'Operate with control'].map((item) => (
+                  <span key={item} className="flex items-center gap-2"><Check className="h-4 w-4 text-accent" />{item}</span>
                 ))}
               </div>
             </div>
 
-            <div className="bg-card rounded-lg p-8 border border-border">
-              <h3 className="text-2xl font-bold mb-6">Strategic Gaps</h3>
-              <div className="space-y-4">
-                {[
-                  "Real-time guardrailing & output filtering",
-                  "Privacy-first architecture with PII masking",
-                  "Multi-agent orchestration & coordination",
-                  "Granular cost attribution & optimization",
-                  "Integrated prompt A/B testing",
-                ].map((gap, idx) => (
-                  <div key={idx} className="flex items-start gap-3">
-                    <div className="h-6 w-6 rounded-full bg-accent/20 flex items-center justify-center flex-shrink-0 mt-1">
-                      <span className="text-accent text-xs font-bold">{idx + 1}</span>
-                    </div>
-                    <p className="text-foreground">{gap}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Interactive Product Demo */}
-      {/* ROI Calculator Section */}
-      <ROICalculator />
-
-      {/* Interactive Demo Section */}
-      <InteractiveDemo />
-
-      {/* Core Platform Features */}
-      <section id="features" className="py-20 bg-card">
-        <div className="container mx-auto px-4">
-          <h2 className="text-4xl font-bold mb-4">Core Platform Features</h2>
-          <p className="text-lg text-muted-foreground mb-12 max-w-2xl">
-            A competitive AI observability platform must combine developer-friendly experience with enterprise-grade capabilities.
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featureCategories.map((feature, idx) => (
-              <Card key={idx} className="bg-secondary p-6 border-border hover:border-accent transition-colors">
-                <div className="text-4xl mb-4">{feature.icon}</div>
-                <h3 className="text-xl font-bold mb-2">{feature.title}</h3>
-                <p className="text-muted-foreground text-sm">{feature.description}</p>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Pricing Strategy */}
-      <section id="pricing" className="py-20">
-        <div className="container mx-auto px-4">
-          <h2 className="text-4xl font-bold mb-4">Business Model & Pricing</h2>
-          <p className="text-lg text-muted-foreground mb-12 max-w-2xl">
-            Usage-based pricing with tiered tiers enables land-and-expand growth while maintaining profitability.
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-            {pricingData.map((tier, idx) => (
-              <Card key={idx} className="bg-card border-border p-8">
-                <h3 className="text-2xl font-bold mb-2">{tier.tier}</h3>
-                <p className="text-4xl font-bold text-accent mb-4">{tier.price}</p>
-                <p className="text-sm text-muted-foreground mb-4">For: {tier.users}</p>
-                <p className="text-sm">{tier.features}</p>
-              </Card>
-            ))}
-          </div>
-
-          <Card className="bg-secondary p-8 border-border">
-            <h3 className="text-2xl font-bold mb-6">Revenue Projections</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div>
-                <p className="text-muted-foreground text-sm mb-2">Year 1 (Conservative)</p>
-                <p className="text-3xl font-bold text-accent mb-2">$12M ARR</p>
-                <p className="text-sm text-muted-foreground">500 customers, 70% gross margin</p>
-              </div>
-              <div>
-                <p className="text-muted-foreground text-sm mb-2">Year 3 (Optimistic)</p>
-                <p className="text-3xl font-bold text-accent mb-2">$180M ARR</p>
-                <p className="text-sm text-muted-foreground">5,000 customers, 75% gross margin</p>
-              </div>
-            </div>
-          </Card>
-        </div>
-      </section>
-
-      {/* Implementation Roadmap */}
-      <section className="py-20 bg-card">
-        <div className="container mx-auto px-4">
-          <h2 className="text-4xl font-bold mb-4">12-Month Implementation Roadmap</h2>
-          <p className="text-lg text-muted-foreground mb-12 max-w-2xl">
-            A phased approach to market entry, developer adoption, enterprise expansion, and differentiation.
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {roadmapPhases.map((phase, idx) => (
-              <Card key={idx} className="bg-secondary border-border p-6">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="h-10 w-10 rounded-full bg-accent flex items-center justify-center">
-                    <span className="font-bold text-accent-foreground">{idx + 1}</span>
-                  </div>
-                  <h3 className="text-lg font-bold">{phase.quarter}</h3>
+            <div className="relative rounded-2xl border border-accent/20 bg-card/80 p-4 shadow-2xl shadow-accent/5 sm:p-6">
+              <div className="mb-4 flex items-center justify-between border-b border-border/70 pb-4">
+                <div>
+                  <p className="text-xs uppercase tracking-[0.18em] text-accent">OpsNexAI / execution view</p>
+                  <p className="mt-1 font-semibold">Order assistant · trace 8f2a</p>
                 </div>
-                <p className="font-semibold mb-3">{phase.title}</p>
-                <ul className="space-y-2">
-                  {phase.items.map((item, itemIdx) => (
-                    <li key={itemIdx} className="text-sm text-muted-foreground flex items-start gap-2">
-                      <span className="text-accent mt-1">•</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+                <span className="rounded-full bg-amber-500/15 px-2.5 py-1 text-xs text-amber-300">Needs review</span>
+              </div>
+              <div className="space-y-3">
+                {[
+                  ['User request', 'Find a replacement part'],
+                  ['Planner agent', 'Delegated inventory lookup'],
+                  ['Inventory tool', 'Returned 3 candidate parts'],
+                  ['Evaluation', 'Context mismatch detected'],
+                ].map(([label, value], index) => (
+                  <div key={label} className="flex gap-3 rounded-xl border border-border/60 bg-background/50 p-3">
+                    <div className={`mt-1 h-2.5 w-2.5 shrink-0 rounded-full ${index === 3 ? 'bg-amber-400' : 'bg-accent'}`} />
+                    <div className="min-w-0"><p className="text-xs text-muted-foreground">{label}</p><p className="truncate text-sm font-medium">{value}</p></div>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-4 grid grid-cols-3 gap-3 text-center">
+                <div className="rounded-lg bg-secondary/70 p-3"><p className="text-xs text-muted-foreground">Model calls</p><p className="mt-1 font-semibold">03</p></div>
+                <div className="rounded-lg bg-secondary/70 p-3"><p className="text-xs text-muted-foreground">Tool calls</p><p className="mt-1 font-semibold">02</p></div>
+                <div className="rounded-lg bg-secondary/70 p-3"><p className="text-xs text-muted-foreground">Decision</p><p className="mt-1 font-semibold text-amber-300">Review</p></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="problems" className="border-b border-border/60 py-20 sm:py-24">
+          <div className="container grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">The production gap</p>
+              <h2 className="mt-4 max-w-xl text-4xl font-bold sm:text-5xl">AI can be available and still be unreliable.</h2>
+            </div>
+            <div className="grid gap-4">
+              {problems.map((problem, index) => (
+                <div key={problem} className="flex gap-4 rounded-xl border border-border/70 bg-card/50 p-5">
+                  <span className="font-mono text-sm text-accent">0{index + 1}</span>
+                  <p className="leading-7 text-muted-foreground">{problem}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="capabilities" className="py-20 sm:py-24">
+          <div className="container">
+            <div className="max-w-2xl">
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">One operational view</p>
+              <h2 className="mt-4 text-4xl font-bold sm:text-5xl">See what happened, why it happened, and what to do next.</h2>
+              <p className="mt-5 text-lg leading-8 text-muted-foreground">OpsNexAI brings the context around AI behavior into the same workflow as the signals teams already use to operate production systems.</p>
+            </div>
+            <div className="mt-12 grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+                {capabilities.map((capability, index) => {
+                  const Icon = capability.icon;
+                  return (
+                    <button key={capability.title} onClick={() => setActiveCapability(index)} className={`flex items-start gap-4 rounded-xl border p-4 text-left transition-colors ${activeCapability === index ? 'border-accent/50 bg-accent/10' : 'border-border/70 bg-card/40 hover:border-accent/30'}`}>
+                      <Icon className={`mt-0.5 h-5 w-5 shrink-0 ${activeCapability === index ? 'text-accent' : 'text-muted-foreground'}`} />
+                      <span><span className="block font-semibold">{capability.title}</span><span className="mt-1 block text-sm text-muted-foreground">{capability.description}</span></span>
+                    </button>
+                  );
+                })}
+              </div>
+              <Card className="flex min-h-[360px] flex-col justify-between border-accent/20 bg-gradient-to-br from-card to-secondary/30 p-7 sm:p-9">
+                <div>
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/15 text-accent"><ActiveIcon className="h-6 w-6" /></div>
+                  <p className="mt-8 text-sm uppercase tracking-[0.18em] text-accent">Capability {String(activeCapability + 1).padStart(2, '0')}</p>
+                  <h3 className="mt-3 text-3xl font-bold">{active.title}</h3>
+                  <p className="mt-4 max-w-lg text-base leading-7 text-muted-foreground">{active.description}</p>
+                </div>
+                <div className="mt-8 rounded-xl border border-border/70 bg-background/50 p-4 text-sm text-muted-foreground">
+                  <span className="font-medium text-foreground">Operational question:</span> What context would your team need to investigate this behavior without switching between five tools?
+                </div>
               </Card>
-            ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Key Insights */}
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <h2 className="text-4xl font-bold mb-12">Key Strategic Insights</h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <Card className="bg-card border-border p-8">
-              <h3 className="text-2xl font-bold mb-4">Market Shift</h3>
-              <p className="text-muted-foreground mb-4">
-                The industry is transitioning from "Chatbot Era" (single input/output monitoring) to "Agent Era" (multi-step reasoning, tool orchestration, autonomous decision-making).
-              </p>
-              <p className="text-sm text-accent font-semibold">This creates massive opportunity for purpose-built tools.</p>
-            </Card>
-
-            <Card className="bg-card border-border p-8">
-              <h3 className="text-2xl font-bold mb-4">Developer-First Wins</h3>
-              <p className="text-muted-foreground mb-4">
-                Platforms that prioritize developer experience (free tier, great SDKs, clear docs) achieve faster adoption and stronger community loyalty.
-              </p>
-              <p className="text-sm text-accent font-semibold">Land with developers, expand to enterprise.</p>
-            </Card>
-
-            <Card className="bg-card border-border p-8">
-              <h3 className="text-2xl font-bold mb-4">Data as Moat</h3>
-              <p className="text-muted-foreground mb-4">
-                Platforms that retain traces as durable business assets (not ephemeral logs) enable continuous improvement through feedback loops.
-              </p>
-              <p className="text-sm text-accent font-semibold">Context graphs become competitive advantage.</p>
-            </Card>
-
-            <Card className="bg-card border-border p-8">
-              <h3 className="text-2xl font-bold mb-4">Compliance Opportunity</h3>
-              <p className="text-muted-foreground mb-4">
-                Regulated industries (healthcare, finance) need privacy-first observability with PII masking and compliance audit trails.
-              </p>
-              <p className="text-sm text-accent font-semibold">Underserved segment with premium pricing.</p>
-            </Card>
+        <section id="how-it-works" className="border-y border-border/60 bg-card/40 py-20 sm:py-24">
+          <div className="container">
+            <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+              <div><p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">How it works</p><h2 className="mt-4 text-4xl font-bold sm:text-5xl">From first trace to confident action.</h2></div>
+              <p className="max-w-md text-muted-foreground">Start with the paths that matter most. Expand the operational picture as your AI systems become more complex.</p>
+            </div>
+            <div className="mt-12 grid gap-4 md:grid-cols-4">
+              {steps.map((step, index) => (
+                <div key={step.title} className="relative rounded-xl border border-border/70 bg-background/50 p-6">
+                  <span className="font-mono text-sm text-accent">{step.number}</span>
+                  <Workflow className="mt-8 h-6 w-6 text-accent" />
+                  <h3 className="mt-5 text-xl font-bold">{step.title}</h3>
+                  <p className="mt-3 text-sm leading-6 text-muted-foreground">{step.description}</p>
+                  {index < steps.length - 1 && <ArrowRight className="absolute -right-3 top-1/2 z-10 hidden h-5 w-5 text-accent md:block" />}
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* CTA Section */}
-      <section className="py-20 bg-secondary">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-4xl font-bold mb-6">Ready to Build the Future of AI Observability?</h2>
-          <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
-            The market is ready. The opportunity is clear. The time to act is now.
-          </p>
-            <div className="flex gap-4 justify-center flex-wrap">
-            <Button
-              size="lg"
-              className="bg-accent text-accent-foreground hover:opacity-90"
-                  onClick={() => {
-                    trackModalOpen('Feature Comparison Modal');
-                    setIsComparisonModalOpen(true);
-                  }}
-                >
-                  View Feature Comparison
-            </Button>
-            <Button size="lg" variant="outline">
-              Schedule Demo
-            </Button>
+        <section id="use-cases" className="py-20 sm:py-24">
+          <div className="container">
+            <div className="max-w-2xl"><p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Use cases</p><h2 className="mt-4 text-4xl font-bold sm:text-5xl">A shared control plane for teams shipping AI.</h2></div>
+            <div className="mt-12 grid gap-4 md:grid-cols-2">
+              {useCases.map((useCase) => <Card key={useCase.label} className="border-border/70 bg-card/50 p-6"><Eye className="h-5 w-5 text-accent" /><h3 className="mt-6 text-xl font-bold">{useCase.label}</h3><p className="mt-3 leading-7 text-muted-foreground">{useCase.description}</p></Card>)}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Newsletter Signup CTA Section */}
-      <section className="py-20 bg-card border-t border-border">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-4xl font-bold mb-4">Stay Updated on AI Observability</h2>
-          <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Get exclusive insights, market trends, and product updates delivered to your inbox.
-          </p>
-          <Button
-            size="lg"
-            className="bg-accent text-accent-foreground hover:opacity-90"
-            onClick={() => {
-              trackModalOpen('Newsletter Signup Modal');
-              setIsNewsletterOpen(true);
-            }}
-          >
-            Get Free Resources <ArrowRight className="ml-2 h-4 w-4" />
-          </Button>
-        </div>
-      </section>
+        <section id="interactive-demo" className="border-y border-border/60 bg-secondary/30 py-4"><InteractiveDemo /></section>
 
-      {/* Feature Comparison Modal */}
-      <FeatureComparisonModal isOpen={isComparisonModalOpen} onClose={() => setIsComparisonModalOpen(false)} />
+        <section id="insights" className="py-20 sm:py-24">
+          <div className="container">
+            <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end"><div><p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Insights</p><h2 className="mt-4 text-4xl font-bold sm:text-5xl">The operational context behind reliable AI.</h2></div><ScanSearch className="hidden h-10 w-10 text-accent/60 md:block" /></div>
+            <div className="mt-12 grid gap-5 lg:grid-cols-2">
+              <Card className="border-border/70 bg-card/60 p-7"><p className="text-sm text-accent">01 / Reliability</p><h3 className="mt-4 text-2xl font-bold">Why uptime monitoring alone is insufficient for agentic AI</h3><p className="mt-4 leading-7 text-muted-foreground">An endpoint can respond successfully while an agent selects the wrong tool, loops through unnecessary steps, loses important context, or produces an answer that fails the task. Agent reliability requires visibility into decisions and outcomes, not only whether a request returned a response.</p></Card>
+              <Card className="border-border/70 bg-card/60 p-7"><p className="text-sm text-accent">02 / Cost control</p><h3 className="mt-4 text-2xl font-bold">Why AI cost optimization needs trace-level context</h3><p className="mt-4 leading-7 text-muted-foreground">Provider invoices show aggregate usage, but optimization decisions happen inside a trace. Teams need to connect spend to prompts, retries, model routing, tool calls, and user or product workflows before deciding what to cache, shorten, reroute, or evaluate.</p></Card>
+            </div>
+          </div>
+        </section>
 
-      {/* Newsletter Signup Modal */}
-      <NewsletterSignup isOpen={isNewsletterOpen} onClose={() => setIsNewsletterOpen(false)} />
-
-      {/* Professional Footer */}
+        <section className="border-t border-border/60 bg-accent/10 py-16">
+          <div className="container flex flex-col items-start justify-between gap-7 md:flex-row md:items-center"><div><p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Start with the hard question</p><h2 className="mt-3 text-3xl font-bold sm:text-4xl">What would your team need to see when an AI workflow fails?</h2></div><Button size="lg" onClick={() => goToContact("Bottom contact CTA")} className="shrink-0 bg-accent text-accent-foreground hover:bg-accent/90">Talk to OpsNexAI <ArrowRight className="h-4 w-4" /></Button></div>
+        </section>
+      </main>
       <Footer />
     </div>
   );

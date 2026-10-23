@@ -141,7 +141,7 @@ export function generateEmailHTML(
       <body>
         <div class="container">
           <div class="header">
-            <h1>OAAS</h1>
+            <h1>OpsNexAI</h1>
             <p>AI Observability Platform</p>
           </div>
           
@@ -162,16 +162,14 @@ export function generateEmailHTML(
             </center>
             
             <p style="font-size: 14px; color: #999; margin-top: 30px;">
-              Questions? Contact our support team at support@oaas.com or reply to this email.
+              Questions? Contact our support team at info@opsnexai.com or reply to this email.
             </p>
           </div>
           
           <div class="footer">
-            <p>&copy; 2026 OAAS. All rights reserved.</p>
+            <p>&copy; 2026 OpsNexAI. All rights reserved.</p>
             <p>
-              <a href="#">Unsubscribe</a> | 
-              <a href="#">Preferences</a> | 
-              <a href="#">Help</a>
+              <a href="/contact">Contact OpsNexAI</a>
             </p>
           </div>
         </div>
@@ -188,7 +186,7 @@ export function generateEmailText(
   userName: string
 ): string {
   return `
-OAAS - AI Observability Platform
+OpsNexAI - AI Observability Platform
 
 ${template.headline}
 
@@ -202,9 +200,9 @@ ${template.features.map((f) => `- ${f}`).join('\n')}
 ${template.cta.text}
 ${template.cta.url}
 
-Questions? Contact our support team at support@oaas.com
+Questions? Contact our support team at info@opsnexai.com
 
-© 2026 OAAS. All rights reserved.
+© 2026 OpsNexAI. All rights reserved.
   `.trim();
 }
 

@@ -3,14 +3,14 @@ import { AlertCircle, CheckCircle2, Code, Zap, Shield, Clock } from "lucide-reac
 
 /**
  * WebhookIntegrationGuide Component
- * 
+ *
  * Comprehensive guide for webhook integration:
  * - Setup steps
  * - Authentication options
  * - Payload format
  * - Best practices
  * - Troubleshooting
- * 
+ *
  * Design: Professional documentation with dark theme
  */
 
@@ -21,7 +21,7 @@ export function WebhookIntegrationGuide() {
       <Card className="bg-card border-border p-6">
         <h2 className="text-2xl font-bold text-foreground mb-4">Webhook Integration Guide</h2>
         <p className="text-muted-foreground mb-4">
-          Webhooks allow OAAS to send alert notifications directly to your infrastructure via HTTP POST requests. 
+          Webhooks allow OpsNexAI to send alert notifications directly to your infrastructure via HTTP POST requests.
           This provides a flexible, language-agnostic way to integrate alerts into your existing systems.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">

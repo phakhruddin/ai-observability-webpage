@@ -197,7 +197,7 @@ export function FreeTrialForm() {
         <div className="bg-accent/10 border border-accent/20 rounded-lg p-4 text-left">
           <p className="text-sm text-foreground font-medium mb-2">Your trial includes:</p>
           <ul className="text-sm text-muted-foreground space-y-1">
-            <li>✓ 14 days of full access to all OAAS features</li>
+            <li>✓ 14 days of full access to all OpsNexAI features</li>
             <li>✓ Unlimited log ingestion and analysis</li>
             <li>✓ Real-time alerting and anomaly detection</li>
             <li>✓ Dedicated onboarding support</li>
@@ -422,7 +422,7 @@ export function FreeTrialForm() {
       </Button>
 
       <p className="text-xs text-muted-foreground text-center">
-        No credit card required. 14-day free trial with full access to OAAS features.
+        No credit card required. 14-day free trial with full access to OpsNexAI features.
       </p>
     </form>
   );
