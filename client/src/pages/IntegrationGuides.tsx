@@ -71,7 +71,7 @@ export default function IntegrationGuides() {
         <div className="container max-w-4xl mx-auto">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">Integration Guides</h1>
           <p className="text-xl text-muted-foreground">
-            Get OpsNexAI up and running in minutes. Choose your log source and follow the step-by-step guide.
+            Review the available OpsNexAI integration paths and choose the log source that matches your workflow.
           </p>
         </div>
       </section>
@@ -424,7 +424,7 @@ docker logs oaas-collector
 # View collected containers
 docker ps --filter label=service
 
-# Expected: Logs appearing in OpsNexAI dashboard within 1-2 minutes`}
+# Expected: Logs appearing in OpsNexAI dashboard as data is available in the connected workflow`}
                     />
                   </div>
                 </div>
@@ -498,7 +498,7 @@ docker ps --filter label=service
             className="bg-accent hover:bg-accent/90 text-background"
             onClick={() => setLocation("/contact")}
           >
-            Start Free Trial <ArrowRight className="ml-2 w-4 h-4" />
+            Request Evaluation <ArrowRight className="ml-2 w-4 h-4" />
           </Button>
         </div>
       </section>

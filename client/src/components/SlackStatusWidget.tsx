@@ -183,7 +183,7 @@ export function SlackStatusWidget() {
             </div>
             <p className="text-muted-foreground">
               {overallHealth === "healthy"
-                ? "Your Slack integration is working perfectly. All checks passed."
+                ? "The latest Slack integration checks are available below."
                 : overallHealth === "warning"
                 ? "Some checks have warnings. Review the diagnostics below."
                 : "Connection to Slack is unavailable. Please reconnect."}

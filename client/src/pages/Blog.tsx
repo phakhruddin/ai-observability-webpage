@@ -3,7 +3,7 @@ import { useState, useMemo, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Calendar, User, TrendingUp, Clock, AlertCircle, DollarSign, Home, User as UserIcon } from "lucide-react";
 import { useLocation } from "wouter";
-import { TestimonialsSection } from "@/components/TestimonialsSection";
+import { OAASTestimonials } from "@/components/OAASTestimonials";
 import { ResourceSearchBar } from "@/components/ResourceSearchBar";
 import { ResourceFilterPanel } from "@/components/ResourceFilterPanel";
 import { ResourceResults } from "@/components/ResourceResults";
@@ -147,119 +147,7 @@ function CaseStudyCard({ study }: { study: CaseStudyProps }) {
 export default function Blog() {
   const [, setLocation] = useLocation();
 
-  const caseStudies: CaseStudyProps[] = [
-    {
-      title: "How TechStartup Reduced Alert Fatigue by 85%",
-      company: "TechStartup Inc.",
-      industry: "SaaS",
-      date: "May 2026",
-      author: "Sarah Chen",
-      challenge: "TechStartup, a Series B SaaS company with 35 engineers, was drowning in CloudWatch alerts. Their DevOps team received an average of 400+ alerts daily across 15 microservices. The signal-to-noise ratio was catastrophic: only 5-10% of alerts indicated actual problems. The team spent 60% of their time triaging false positives instead of building features or improving infrastructure. This alert fatigue led to alert fatigue burnout, missed critical incidents, and delayed incident response times averaging 45 minutes.",
-      solution: "TechStartup deployed OpsNexAI to their AWS environment, connecting all CloudWatch log groups from their Lambda functions, ECS services, and RDS databases. OpsNexAI immediately began correlating related errors, grouping repeated failures into single incidents, and using AI to suggest root causes. Within the first week, OpsNexAI reduced alert volume by 75% by intelligently deduplicating and grouping related errors. The team configured Slack integration to receive AI-powered summaries of incidents directly in their #incidents channel, with suggested remediation steps.",
-      results: [
-        {
-          metric: "Alert Reduction",
-          value: "85%",
-          icon: <AlertCircle className="w-6 h-6" />,
-        },
-        {
-          metric: "MTTR Improvement",
-          value: "70%",
-          icon: <Clock className="w-6 h-6" />,
-        },
-        {
-          metric: "Cost Savings",
-          value: "$45K/year",
-          icon: <DollarSign className="w-6 h-6" />,
-        },
-      ],
-      details: [
-        "Integrated OpsNexAI with 15 CloudWatch log groups across Lambda, ECS, and RDS",
-        "Configured Slack notifications with AI-powered incident summaries and root cause suggestions",
-        "Set up daily digest emails for engineering leadership with trend analysis",
-        "Reduced false positive alerts from 90% to 15% through intelligent grouping",
-        "Improved incident response time from 45 minutes to 13 minutes average",
-        "Freed up 25+ hours per week of DevOps team time for feature development",
-      ],
-      quote: "OpsNexAI transformed our incident response. We went from drowning in alerts to actually understanding what's happening in production. Our team is happier, incidents are resolved faster, and we're shipping features again instead of fighting fires.",
-      quoteAuthor: "Marcus Rodriguez",
-      quoteRole: "VP Engineering, TechStartup Inc.",
-    },
-    {
-      title: "DataFlow Analytics: From 2-Hour Outages to 5-Minute Resolution",
-      company: "DataFlow Analytics",
-      industry: "Data Engineering",
-      date: "April 2026",
-      author: "James Mitchell",
-      challenge: "DataFlow Analytics, a 20-person data engineering startup, operated a complex Kubernetes cluster processing 500GB+ of data daily. Their observability stack was fragmented: logs scattered across CloudWatch, Kubernetes, and Datadog. When production issues occurred, engineers had to manually search through logs across three different systems, losing 30-45 minutes just gathering context. During a recent incident, a database connection pool leak went undetected for 2 hours, causing a complete service outage affecting 50+ customers. The incident response was chaotic, with no clear root cause analysis and no way to prevent similar issues.",
-      solution: "DataFlow deployed OpsNexAI with their Kubernetes cluster using the DaemonSet approach, collecting logs from all pods across their 10-node cluster. They also connected their CloudWatch logs for AWS-managed services. OpsNexAI immediately began correlating errors across services, identifying patterns that humans would miss. When the database connection pool issue occurred again (in testing), OpsNexAI detected the anomaly within 2 minutes, correlated it with increased database connection timeouts, and suggested the root cause with Evaluation signals confidence. The team received an AI-powered summary in Slack with the exact service, error pattern, and suggested fix.",
-      results: [
-        {
-          metric: "MTTR",
-          value: "5 min",
-          icon: <Clock className="w-6 h-6" />,
-        },
-        {
-          metric: "Incident Detection",
-          value: "2 min",
-          icon: <AlertCircle className="w-6 h-6" />,
-        },
-        {
-          metric: "Annual Savings",
-          value: "Workflow context",
-          icon: <DollarSign className="w-6 h-6" />,
-        },
-      ],
-      details: [
-        "Deployed OpsNexAI DaemonSet across 10-node Kubernetes cluster",
-        "Integrated CloudWatch logs for RDS, ElastiCache, and Lambda functions",
-        "Set up Slack alerts with AI-powered root cause analysis",
-        "Configured daily digest with trend analysis and anomaly detection",
-        "Reduced incident detection time from 45 minutes to 2 minutes",
-        "Created a repeatable workflow for investigating service behavior",
-      ],
-      quote: "Before OpsNexAI, we were flying blind. Now we have AI helping us understand what's happening in production before it becomes a crisis. The 2-minute detection time has been a game-changer for our reliability.",
-      quoteAuthor: "Priya Patel",
-      quoteRole: "CTO, DataFlow Analytics",
-    },
-    {
-      title: "FinTech workflow: observing high-stakes AI decisions",
-      company: "A representative payments workflow",
-      industry: "FinTech",
-      date: "March 2026",
-      author: "Elena Rodriguez",
-      challenge: "A representative payments workflow, a Series A fintech startup processing high-volume transactions, faced regulatory pressure to maintain strict availability requirements. Their observability setup relied on manual log reviews and reactive incident response. During peak trading hours, their API gateway and payment processing services generated 100,000+ log entries per minute. The team had no way to identify issues before they impacted customers. A single missed error pattern could result in transaction failures, regulatory violations, and customer trust erosion. The company needed proactive anomaly detection and sub-minute incident response.",
-      solution: "A representative payments workflow implemented OpsNexAI across their entire payment processing infrastructure, connecting logs from API Gateway, payment processors, fraud detection services, and settlement engines. OpsNexAI was configured with aggressive anomaly detection to flag unusual patterns in transaction failures, latency spikes, or error rate increases. Within the first week, OpsNexAI detected a subtle increase in transaction timeout errors that would have gone unnoticed by manual monitoring. The AI identified the root cause as a database connection pool exhaustion in the settlement service. The team fixed it proactively, preventing a potential outage.",
-      results: [
-        {
-          metric: "SLA Achievement",
-          value: "Trace context",
-          icon: <TrendingUp className="w-6 h-6" />,
-        },
-        {
-          metric: "Proactive Detection",
-          value: "Evaluation signals",
-          icon: <AlertCircle className="w-6 h-6" />,
-        },
-        {
-          metric: "Prevented Losses",
-          value: "Operational context",
-          icon: <DollarSign className="w-6 h-6" />,
-        },
-      ],
-      details: [
-        "Integrated OpsNexAI with payment processing, fraud detection, and settlement services",
-        "Configured real-time anomaly detection for transaction failures and latency",
-        "Set up Slack alerts with AI-powered root cause analysis for financial transactions",
-        "Implemented daily compliance reports for regulatory requirements",
-        "Achieved Evaluation signals proactive issue detection before customer impact",
-        "Prevented estimated Operational context in transaction failures and regulatory fines",
-      ],
-      quote: "In fintech, every second of downtime costs money and erodes customer trust. OpsNexAI gives us the visibility and speed we need to maintain our SLA while scaling. The proactive detection has been invaluable.",
-      quoteAuthor: "David Chen",
-      quoteRole: "VP Operations, A representative payments workflow",
-    },
-  ];
+  const caseStudies: CaseStudyProps[] = [];
 
   // Search and filter state
   const [searchQuery, setSearchQuery] = useState('');
@@ -341,7 +229,7 @@ export default function Blog() {
         <div className="container max-w-4xl mx-auto">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">Resources</h1>
           <p className="text-xl text-muted-foreground">
-            Learn from real implementations. Explore case studies showcasing how SMBs transformed their observability, then dive into technical insights and industry trends.
+            Explore practical patterns for tracing, evaluating, and operating reliable AI workflows.
           </p>
         </div>
       </section>
@@ -361,7 +249,7 @@ export default function Blog() {
             <div className="lg:col-span-3 space-y-6">
               <ResourceSearchBar
                 onSearch={setSearchQuery}
-                placeholder="Search case studies, articles, testimonials..."
+                placeholder="Search resources, insights, and workflow patterns..."
               />
               <ResourceResults resources={filteredResources} />
             </div>
@@ -396,8 +284,8 @@ export default function Blog() {
       )}
       <section className="py-16 px-4">
         <div className="container max-w-4xl mx-auto mb-8">
-          <h2 className="text-3xl font-bold mb-2">Customer Case Studies</h2>
-          <p className="text-lg text-muted-foreground">Real stories from teams transforming their incident response with OpsNexAI</p>
+          <h2 className="text-3xl font-bold mb-2">Operational Examples</h2>
+          <p className="text-lg text-muted-foreground">Practical patterns for tracing, evaluating, and operating AI workflows</p>
         </div>
       </section>
 
@@ -418,9 +306,9 @@ export default function Blog() {
       {/* CTA Section */}
       <section className="py-16 px-4 bg-accent/5 border-t border-accent/10">
         <div className="container max-w-2xl mx-auto text-center">
-          <h2 className="text-3xl font-bold mb-4">Ready to Write Your Success Story?</h2>
+          <h2 className="text-3xl font-bold mb-4">Ready to explore an AI workflow?</h2>
           <p className="text-muted-foreground mb-8">
-            Join hundreds of SMBs already using OpsNexAI to reduce alert fatigue, improve MTTR, and cut operational costs.
+            Explore the resources and workflow patterns that can help your team reason about AI operations.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button
@@ -428,7 +316,7 @@ export default function Blog() {
               className="bg-accent hover:bg-accent/90 text-background"
               onClick={() => setLocation("/contact")}
             >
-              Start Free Trial <ArrowRight className="ml-2 w-4 h-4" />
+              Request Evaluation <ArrowRight className="ml-2 w-4 h-4" />
             </Button>
             <Button
               size="lg"
@@ -486,7 +374,7 @@ export default function Blog() {
           <p className="text-lg text-muted-foreground">Hear from teams using OpsNexAI to transform their observability</p>
         </div>
         <div className="container max-w-4xl mx-auto px-4">
-          <TestimonialsSection />
+          <OAASTestimonials />
         </div>
       </section>
 

@@ -57,7 +57,7 @@ export default function OpsNexAI() {
 
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
             Stop drowning in logs. OpsNexAI transforms chaotic log streams into actionable insights,
-            delivered directly to Slack. No dashboards. No complexity. Just answers.
+            delivered directly to Slack. Use trace and event context to support investigation without relying on disconnected views.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
@@ -83,16 +83,16 @@ export default function OpsNexAI() {
           {/* Key Metrics */}
           <div className="grid grid-cols-3 gap-6 mt-16">
             <div className="text-center">
-              <div className="text-3xl font-bold text-accent mb-2">80%</div>
-              <p className="text-sm text-muted-foreground">Alert Noise Reduction</p>
+              <div className="text-3xl font-bold text-accent mb-2">Trace</div>
+              <p className="text-sm text-muted-foreground">Context to inspect</p>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-accent mb-2">5min</div>
-              <p className="text-sm text-muted-foreground">Time to Insight</p>
+              <div className="text-3xl font-bold text-accent mb-2">Live</div>
+              <p className="text-sm text-muted-foreground">Workflow visibility</p>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-accent mb-2">$29/mo</div>
-              <p className="text-sm text-muted-foreground">Starting Price</p>
+              <div className="text-3xl font-bold text-accent mb-2">Flexible</div>
+              <p className="text-sm text-muted-foreground">Evaluation path</p>
             </div>
           </div>
         </div>
@@ -101,14 +101,14 @@ export default function OpsNexAI() {
       {/* Problem Section */}
       <section className="py-20 px-4 bg-card/50">
         <div className="container max-w-4xl mx-auto">
-          <h2 className="text-3xl font-bold mb-12 text-center">The Problem SMBs Face</h2>
+          <h2 className="text-3xl font-bold mb-12 text-center">Production AI problems</h2>
 
           <div className="grid md:grid-cols-2 gap-8">
             <Card className="p-6 border-border/50 bg-background/50">
               <AlertCircle className="w-8 h-8 text-accent mb-4" />
               <h3 className="text-lg font-semibold mb-2">Alert Fatigue</h3>
               <p className="text-muted-foreground">
-                Hundreds of alerts daily, but you can't tell which ones matter. Your team spends hours triaging noise instead of fixing issues.
+                High-volume alert streams can make it difficult to identify which signals matter and where an investigation should begin.
               </p>
             </Card>
 
@@ -116,7 +116,7 @@ export default function OpsNexAI() {
               <Clock className="w-8 h-8 text-accent mb-4" />
               <h3 className="text-lg font-semibold mb-2">Slow Root Cause Analysis</h3>
               <p className="text-muted-foreground">
-                When incidents happen, you're manually searching through thousands of log lines to understand what went wrong.
+                When incidents happen, teams often need to connect many log lines and execution signals to understand what went wrong.
               </p>
             </Card>
 
@@ -176,7 +176,7 @@ export default function OpsNexAI() {
                 <div>
                   <h3 className="font-semibold mb-2">Alert Noise Reduction</h3>
                   <p className="text-sm text-muted-foreground">
-                    Group repeated errors into single incidents. Reduce 500 alerts to 1 actionable notification.
+                    Group repeated errors into single incidents. Group repeated errors into reviewable incident context.
                   </p>
                 </div>
               </div>
@@ -224,7 +224,7 @@ export default function OpsNexAI() {
                 <div>
                   <h3 className="font-semibold mb-2">CloudWatch Integration</h3>
                   <p className="text-sm text-muted-foreground">
-                    Connect AWS CloudWatch logs in minutes. Kubernetes and container support coming soon.
+                    Connect AWS CloudWatch logs through the available integration workflow.
                   </p>
                 </div>
               </div>
@@ -250,7 +250,7 @@ export default function OpsNexAI() {
             <Card className="p-6 border-border/50 bg-background/50">
               <h3 className="font-semibold mb-2">Real-Time Alerts</h3>
               <p className="text-sm text-muted-foreground">
-                Get notified instantly when incidents occur. Severity levels help you prioritize.
+                Review incident notifications as they are emitted by the configured workflow. Severity levels can help with prioritization.
               </p>
             </Card>
 

@@ -28,7 +28,7 @@ const companySizeOptions = [
   { value: "11-50", label: "11-50 employees" },
   { value: "51-200", label: "51-200 employees" },
   { value: "201-500", label: "201-500 employees" },
-  { value: "500+", label: "500+ employees" },
+  { value: "large", label: "Large organization" },
 ];
 
 const logVolumeOptions = [
@@ -189,18 +189,18 @@ export function FreeTrialForm() {
         </div>
         <h3 className="text-2xl font-bold text-foreground mb-2">Welcome to OpsNexAI!</h3>
         <p className="text-muted-foreground mb-4">
-          Your trial account has been created. Redirecting to your dashboard...
+          Your evaluation request has been recorded. We will guide you to the next step.
         </p>
         <p className="text-sm text-muted-foreground mb-6">
           You will receive a confirmation email at <span className="font-semibold text-foreground">{formData.email}</span>.
         </p>
         <div className="bg-accent/10 border border-accent/20 rounded-lg p-4 text-left">
-          <p className="text-sm text-foreground font-medium mb-2">Your trial includes:</p>
+          <p className="text-sm text-foreground font-medium mb-2">Your evaluation can include:</p>
           <ul className="text-sm text-muted-foreground space-y-1">
-            <li>✓ 14 days of full access to all OpsNexAI features</li>
-            <li>✓ Unlimited log ingestion and analysis</li>
-            <li>✓ Real-time alerting and anomaly detection</li>
-            <li>✓ Dedicated onboarding support</li>
+            <li>✓ A guided evaluation of relevant OpsNexAI workflows</li>
+            <li>✓ Review available trace and event ingestion options</li>
+            <li>✓ Explore alerting, evaluation, and analytics workflows</li>
+            <li>✓ Discuss setup and onboarding with the OpsNexAI team</li>
           </ul>
         </div>
       </div>
@@ -414,15 +414,15 @@ export function FreeTrialForm() {
         {isSubmitting ? (
           <>
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-            Starting Free Trial...
+            Preparing Evaluation...
           </>
         ) : (
-          "Start Free Trial"
+          "Request Evaluation"
         )}
       </Button>
 
       <p className="text-xs text-muted-foreground text-center">
-        No credit card required. 14-day free trial with full access to OpsNexAI features.
+        Submit your details to discuss an OpsNexAI evaluation and relevant workflow scope.
       </p>
     </form>
   );

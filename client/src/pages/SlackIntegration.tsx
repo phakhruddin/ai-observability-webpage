@@ -64,7 +64,7 @@ export default function SlackIntegration() {
             className="bg-accent text-accent-foreground hover:opacity-90"
             onClick={() => setLocation("/free-trial")}
           >
-            Start Free Trial
+            Request Evaluation
           </Button>
         </div>
       </header>
@@ -150,7 +150,7 @@ export default function SlackIntegration() {
           </div>
           <VideoPlayer
             videoUrl="/manus-storage/slack-integration-walkthrough_bfb8a226.mp4"
-            title="Slack Integration Setup - 5 Minutes"
+            title="Slack Integration Setup"
             description="Watch this step-by-step video to learn how to connect your Slack workspace to OpsNexAI for real-time alerts and notifications."
             duration="5:00"
           />
@@ -171,7 +171,7 @@ export default function SlackIntegration() {
             <div>
               <h3 className="font-semibold text-foreground mb-2">Ready to Connect?</h3>
               <p className="text-muted-foreground mb-4">
-                Follow the guide above to set up Slack integration in 5 minutes.
+                Follow the guide above to review the Slack integration setup.
               </p>
               <Button
               className="bg-accent text-accent-foreground hover:opacity-90"

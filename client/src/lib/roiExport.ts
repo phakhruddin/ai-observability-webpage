@@ -173,7 +173,7 @@ I calculated my potential ROI with OpsNexAI and wanted to share the results:
 
 📈 First-Year Value: ${formatCurrency(roi.annualSavings + roi.productivityGain * 12)}
 
-This analysis shows significant potential for cost savings and productivity improvements with OpsNexAI.
+This analysis is an illustrative planning aid; actual outcomes depend on your implementation and current tooling.
 
 Learn more: https://aiobserve-gwgqcpim.manus.space
 

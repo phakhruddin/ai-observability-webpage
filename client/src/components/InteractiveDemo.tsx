@@ -24,7 +24,7 @@ const demoSteps: DemoStep[] = [
     id: "1",
     title: "Real-time Request Tracing",
     description:
-      "Capture every AI request with sub-millisecond latency. See exactly what your models are doing in production.",
+      "Capture AI requests and review model activity in the context of a trace.",
     feature: "Trace View",
     highlight: "trace-panel",
     metrics: [
@@ -50,7 +50,7 @@ const demoSteps: DemoStep[] = [
     id: "3",
     title: "Error Detection & Analysis",
     description:
-      "Automatically detect failures, hallucinations, and anomalies. Drill down to root cause in seconds.",
+      "Review failures, quality signals, and unusual behavior with trace context for investigation.",
     feature: "Error Analysis",
     highlight: "error-panel",
     metrics: [
@@ -63,13 +63,13 @@ const demoSteps: DemoStep[] = [
     id: "4",
     title: "PII Detection & Masking",
     description:
-      "Automatically identify and mask sensitive data across all traces. Stay compliant without manual effort.",
+      "Review sensitive fields in traces and apply the privacy controls configured for your environment.",
     feature: "Security",
     highlight: "security-panel",
     metrics: [
       { label: "PII Found", value: "8" },
-      { label: "Masked", value: "100%" },
-      { label: "Compliance", value: "✓" },
+      { label: "PII fields", value: "Review" },
+      { label: "Privacy", value: "Controls" },
     ],
   },
   {
@@ -81,8 +81,8 @@ const demoSteps: DemoStep[] = [
     highlight: "analytics-panel",
     metrics: [
       { label: "Avg Latency", value: "52ms" },
-      { label: "Success Rate", value: "99.8%" },
-      { label: "Throughput", value: "1.2K/min" },
+      { label: "Quality", value: "Signals" },
+      { label: "Trend", value: "Explore" },
     ],
   },
 ];
@@ -276,12 +276,12 @@ export function InteractiveDemo() {
         <div className="mt-16 bg-gradient-to-r from-accent/10 to-accent/5 border border-accent/20 rounded-lg p-8 text-center">
           <h3 className="text-2xl font-bold mb-4">Ready to see it in action?</h3>
           <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
-            Get hands-on access to the full OpsNexAI platform. Start monitoring your AI systems in minutes.
+            Explore the OpsNexAI workflow with a guided evaluation of your AI systems.
           </p>
           <div className="flex gap-4 justify-center">
             <InteractiveDemoButton />
-            <Button variant="outline">
-              Schedule Demo
+            <Button variant="outline" onClick={() => { window.location.href = "/contact"; }}>
+              Talk to the team
             </Button>
           </div>
         </div>
@@ -297,7 +297,7 @@ function InteractiveDemoButton() {
       className="bg-accent text-accent-foreground hover:opacity-90"
       onClick={() => setLocation("/free-trial")}
     >
-      Start Free Trial
+      Request Evaluation
     </Button>
   );
 }

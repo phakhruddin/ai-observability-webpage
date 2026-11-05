@@ -17,18 +17,18 @@ import { Footer } from "@/components/Footer";
 const benefits = [
   {
     icon: <Clock className="h-6 w-6 text-accent" />,
-    title: "14-Day Free Trial",
+    title: "Evaluation access",
     description: "Explore the available OpsNexAI workflows during a guided evaluation.",
   },
   {
     icon: <Zap className="h-6 w-6 text-accent" />,
-    title: "Instant Setup",
-    description: "Connect your data sources in minutes with pre-built integrations.",
+    title: "Guided setup",
+    description: "Review available data-source integrations with guidance from the OpsNexAI team.",
   },
   {
     icon: <BarChart3 className="h-6 w-6 text-accent" />,
-    title: "Real-time Insights",
-    description: "Start monitoring and analyzing logs immediately after setup.",
+    title: "Operational insights",
+    description: "Explore monitoring and analysis workflows based on the data you choose to connect.",
   },
   {
     icon: <Lock className="h-6 w-6 text-accent" />,
@@ -42,14 +42,14 @@ const benefits = [
   },
   {
     icon: <CheckCircle2 className="h-6 w-6 text-accent" />,
-    title: "No Commitment",
-    description: "Cancel anytime. Keep your data and insights.",
+    title: "Discuss next steps",
+    description: "Discuss evaluation scope and next steps with the OpsNexAI team.",
   },
 ];
 
 const features = [
   "Explore trace and event ingestion with the evaluation workflow",
-  "Real-time alerting and anomaly detection",
+  "Alerting and evaluation workflows",
   "Custom dashboards and visualizations",
   "Review available integrations with the OpsNexAI team",
   "Team collaboration and RBAC",
@@ -91,8 +91,7 @@ export default function FreeTrial() {
               Start Observing AI Systems Today
             </h1>
             <p className="text-lg text-muted-foreground mb-8">
-              Get 14 days of free access to OpsNexAI's Observability-as-a-Service platform. No credit card required. 
-              Full access to all features for SMBs and enterprises.
+              Use the form to request an OpsNexAI evaluation and discuss the workflows, data sources, and controls relevant to your team.
             </p>
           </div>
         </div>
@@ -142,7 +141,7 @@ export default function FreeTrial() {
             {/* Right Column: Form */}
             <div className="lg:col-span-2">
               <Card className="bg-card border-border p-8">
-                <h2 className="text-2xl font-bold mb-2 text-foreground">Start Your Free Trial</h2>
+                <h2 className="text-2xl font-bold mb-2 text-foreground">Request an Evaluation</h2>
                 <p className="text-muted-foreground mb-8">
                   Fill out the form below to get started. We'll help you set up your first data source.
                 </p>
@@ -161,37 +160,37 @@ export default function FreeTrial() {
             <div>
               <h3 className="font-semibold text-foreground mb-2">Do I need a credit card?</h3>
               <p className="text-sm text-muted-foreground">
-                No, we don't require a credit card for the free trial. You can start immediately after signing up.
+                Contact the OpsNexAI team to discuss the evaluation path and any account requirements.
               </p>
             </div>
             <div>
               <h3 className="font-semibold text-foreground mb-2">How long is the trial?</h3>
               <p className="text-sm text-muted-foreground">
-                Your free trial lasts 14 days with full access to all OpsNexAI features. We'll remind you before it expires.
+                The evaluation period and included workflows can be discussed with the OpsNexAI team.
               </p>
             </div>
             <div>
               <h3 className="font-semibold text-foreground mb-2">Can I extend the trial?</h3>
               <p className="text-sm text-muted-foreground">
-                Yes, contact our sales team to discuss your needs. We can often extend trials for qualified leads.
+                Contact the OpsNexAI team to discuss your evaluation needs and next steps.
               </p>
             </div>
             <div>
               <h3 className="font-semibold text-foreground mb-2">What happens after the trial?</h3>
               <p className="text-sm text-muted-foreground">
-                You can choose to upgrade to a paid plan or cancel. Your data remains accessible during the trial.
+                The OpsNexAI team can explain available next steps after an evaluation.
               </p>
             </div>
             <div>
               <h3 className="font-semibold text-foreground mb-2">Is there a setup fee?</h3>
               <p className="text-sm text-muted-foreground">
-                No setup fees. We provide guided onboarding to help you get started quickly.
+                Ask the OpsNexAI team about onboarding scope and any applicable commercial terms.
               </p>
             </div>
             <div>
               <h3 className="font-semibold text-foreground mb-2">Do you offer support?</h3>
               <p className="text-sm text-muted-foreground">
-                Yes, trial users get access to our support team and onboarding specialists.
+                Contact the OpsNexAI team with questions about setup, integrations, or evaluation scope.
               </p>
             </div>
           </div>
@@ -203,13 +202,13 @@ export default function FreeTrial() {
         <div className="container text-center">
           <h2 className="text-2xl font-bold mb-4 text-foreground">Ready to Transform Your Observability?</h2>
           <p className="text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Join hundreds of teams already using OpsNexAI to monitor and optimize their AI systems.
+            Tell us which AI workflow you want to understand and we will help define a practical starting point.
           </p>
           <a
             href="#free-trial-form"
             className="inline-block px-8 py-3 bg-accent text-accent-foreground rounded-lg font-semibold hover:opacity-90 transition-opacity"
           >
-            Start Free Trial Now
+            Request Evaluation
           </a>
         </div>
       </section>

@@ -29,7 +29,7 @@ export function WebhookIntegrationGuide() {
             <Zap className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
             <div>
               <p className="font-semibold text-foreground">Real-time Delivery</p>
-              <p className="text-sm text-muted-foreground">Alerts sent instantly to your endpoint</p>
+              <p className="text-sm text-muted-foreground">Alerts are delivered to your configured endpoint</p>
             </div>
           </div>
           <div className="flex gap-3">

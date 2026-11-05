@@ -14,7 +14,7 @@ export interface ResourceMetadata {
   topics: Topic[];
   date: string;
   author: string;
-  readTime?: number; // in minutes
+  readTime?: number; // estimated reading duration
   featured?: boolean;
 }
 

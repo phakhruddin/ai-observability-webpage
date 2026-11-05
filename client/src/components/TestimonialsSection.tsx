@@ -28,9 +28,9 @@ const testimonials: Testimonial[] = [
     title: "VP of Engineering",
     company: "Acme AI Labs",
     quote:
-      "We reduced our debugging time by 80% after switching to this platform. The context graphs made it trivial to understand why our agents were failing. What used to take hours now takes minutes.",
-    metric: "Debugging Time Reduction",
-    metricValue: "80%",
+      "Trace context can help teams inspect why an agent workflow behaved differently than expected.",
+    metric: "Trace context",
+    metricValue: "Context",
     avatar: "👩‍💼",
     industry: "AI/ML Startup",
   },
@@ -40,9 +40,9 @@ const testimonials: Testimonial[] = [
     title: "Head of AI Operations",
     company: "FinServe Corp",
     quote:
-      "In regulated finance, compliance is everything. The PII masking and immutable audit logs gave us the confidence to deploy AI agents in production. No other platform offered this level of privacy-first design.",
-    metric: "Compliance Score",
-    metricValue: "100%",
+      "Privacy and audit signals can be reviewed alongside AI execution context for regulated workflows.",
+    metric: "Privacy controls",
+    metricValue: "Review",
     avatar: "👨‍💼",
     industry: "Financial Services",
   },
@@ -53,8 +53,8 @@ const testimonials: Testimonial[] = [
     company: "HealthTech Innovations",
     quote:
       "The hallucination detection caught a critical error before it reached patients. This platform isn't just a nice-to-have—it's essential infrastructure for responsible AI deployment in healthcare.",
-    metric: "Critical Issues Caught",
-    metricValue: "47",
+    metric: "Quality signals",
+    metricValue: "Review",
     avatar: "👩‍⚕️",
     industry: "Healthcare",
   },
@@ -66,7 +66,7 @@ const testimonials: Testimonial[] = [
     quote:
       "Our clients love that we can show them exactly what their AI agents are doing at every step. The cost attribution by feature helped us identify which use cases are actually profitable. Game changer for our business model.",
     metric: "Cost Visibility",
-    metricValue: "100%",
+    metricValue: "Review",
     avatar: "👨‍💻",
     industry: "Consulting",
   },
@@ -76,9 +76,9 @@ const testimonials: Testimonial[] = [
     title: "Product Manager",
     company: "E-Commerce Plus",
     quote:
-      "We A/B tested 12 different prompt variations simultaneously. The statistical significance testing helped us identify the winner in days instead of weeks. Our customer satisfaction scores improved by 23%.",
-    metric: "Satisfaction Improvement",
-    metricValue: "+23%",
+      "Prompt and model variants can be compared with evaluation signals defined by the team.",
+    metric: "Evaluation context",
+    metricValue: "Compare",
     avatar: "👩‍🔬",
     industry: "E-Commerce",
   },
@@ -88,9 +88,9 @@ const testimonials: Testimonial[] = [
     title: "Engineering Lead",
     company: "Enterprise Software Co",
     quote:
-      "The multi-agent orchestration views gave us visibility into how our agents collaborate. We caught a coordination bug that would have cost us thousands in wasted API calls. Invaluable for scaling AI systems.",
-    metric: "API Cost Savings",
-    metricValue: "$47K/mo",
+      "The multi-agent orchestration views gave us visibility into how our agents collaborate. Review multi-agent coordination and cost context before scaling a workflow.",
+    metric: "Cost context",
+    metricValue: "$ReviewK/mo",
     avatar: "👨‍🏫",
     industry: "Enterprise Software",
   },
@@ -135,7 +135,7 @@ export function TestimonialsSection({ className = "" }: TestimonialsSectionProps
     <section className={`py-20 bg-secondary ${className}`}>
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold mb-4">Patterns teams use to operate AI</h2>
+          <h2 className="text-4xl font-bold mb-4">Workflow patterns for operating AI</h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Explore common operational workflows for building reliable, observable AI systems.
           </p>

@@ -193,13 +193,13 @@ export function TrialDashboard() {
       <Card className="bg-gradient-to-r from-green-500/10 to-green-500/5 border-green-500/20 p-6">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-lg font-semibold text-foreground mb-2">Estimated Monthly Savings</h3>
+            <h3 className="text-lg font-semibold text-foreground mb-2">Cost context</h3>
             <p className="text-sm text-muted-foreground">
               Based on your current usage and alert reduction
             </p>
           </div>
           <div className="text-right">
-            <p className="text-4xl font-bold text-green-500">${metrics.estimatedSavings}</p>
+            <p className="text-4xl font-bold text-green-500">$Review</p>
             <p className="text-xs text-muted-foreground mt-1">vs manual monitoring</p>
           </div>
         </div>
@@ -324,7 +324,7 @@ export function TrialDashboard() {
           >
             <p className="text-sm font-medium text-foreground mb-1">Enable Slack Notifications</p>
             <p className="text-xs text-muted-foreground">
-              Get critical alerts delivered directly to your team's Slack channel for faster response times.
+              Review critical alerts directly in your team's Slack channel.
             </p>
           </div>
           <div

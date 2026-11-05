@@ -84,7 +84,7 @@ export function getScheduledReminders(startDate: Date, trialDays: number = 14): 
       scheduledDate: new Date(startDate.getTime() + 7 * 24 * 60 * 60 * 1000),
       status: 'pending',
       retryCount: 0,
-      message: 'Halfway through your trial! See how much you can save.',
+      message: 'Halfway through your evaluation. Review the workflows and signals available to your team.',
     });
   }
   
@@ -128,10 +128,10 @@ export function getNotificationTemplate(type: TrialNotification['type']): Notifi
       headline: 'You\'re halfway through!',
       body: 'Check your trial dashboard to see how much you\'ve already saved with OpsNexAI. View your usage metrics, cost savings, and integration status to understand the full value.',
       cta: {
-        text: 'View Your Savings',
+        text: 'View Usage Details',
         url: '/dashboard',
       },
-      features: ['Cost Savings Calculator', 'Usage Analytics', 'Integration Status', 'Performance Metrics'],
+      features: ['Usage Analytics', 'Integration Status', 'Performance Metrics', 'Recommendation Insights'],
     },
     day_13_reminder: {
       subject: 'Last Chance: Your OpsNexAI Trial Expires Tomorrow',
@@ -142,7 +142,7 @@ export function getNotificationTemplate(type: TrialNotification['type']): Notifi
         text: 'Upgrade Now',
         url: '/pricing',
       },
-      features: ['Unlimited Alerts', 'Priority Support', 'Advanced Analytics', 'Custom Integrations'],
+      features: ['Alert Workflows', 'Support Options', 'Advanced Analytics', 'Custom Integrations'],
     },
     expiration_warning: {
       subject: 'Your OpsNexAI Trial Has Expired',
@@ -153,7 +153,7 @@ export function getNotificationTemplate(type: TrialNotification['type']): Notifi
         text: 'Upgrade to Paid Plan',
         url: '/pricing',
       },
-      features: ['Continuous Monitoring', 'Full Feature Access', 'Dedicated Support', 'SLA Guarantee'],
+      features: ['Monitoring Workflows', 'Relevant Feature Access', 'Support Options', 'Evaluation Guidance'],
     },
   };
   
@@ -194,7 +194,7 @@ export function generateNotificationHistory(startDate: Date): TrialNotification[
       sentDate: new Date(startDate.getTime() + 7 * 24 * 60 * 60 * 1000),
       status: 'sent',
       retryCount: 0,
-      message: 'Halfway through your trial! See how much you can save.',
+      message: 'Halfway through your evaluation. Review the workflows and signals available to your team.',
     });
   }
   
