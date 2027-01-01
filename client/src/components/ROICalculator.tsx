@@ -225,7 +225,7 @@ export function ROICalculator() {
           <div className="flex gap-4">
             <ROICalculatorButton />
             <Button variant="outline" className="flex-1">
-              View Pricing
+              Discuss Evaluation
             </Button>
           </div>
         </Card>
@@ -243,7 +243,7 @@ function ROICalculatorButton() {
   const [, setLocation] = useLocation();
   return (
     <Button className="flex-1 bg-accent text-accent-foreground hover:opacity-90" onClick={() => setLocation("/free-trial")}>
-      Start Free Trial
+      Request Evaluation
     </Button>
   );
 }

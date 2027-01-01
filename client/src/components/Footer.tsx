@@ -23,7 +23,7 @@ export function Footer() {
     {
       title: "Platform",
       links: [
-        { label: "Try the dashboard", href: "/free-trial" },
+        { label: "Request an evaluation", href: "/free-trial" },
         { label: "Webhook integration", href: "/webhook-integration" },
         { label: "Slack integration", href: "/slack-integration" },
       ],

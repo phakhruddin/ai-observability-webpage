@@ -167,9 +167,9 @@ export default function EmailVerificationConfirm() {
               </Button>
             </div>
 
-            {/* Trial Info */}
+            {/* Evaluation details */}
             <div className="pt-4 border-t border-border space-y-3 text-left">
-              <p className="text-xs font-semibold text-muted-foreground uppercase">Trial Information</p>
+              <p className="text-xs font-semibold text-muted-foreground uppercase">Evaluation Details</p>
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Company:</span>

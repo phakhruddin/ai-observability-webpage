@@ -28,9 +28,9 @@ const demoSteps: DemoStep[] = [
     feature: "Trace View",
     highlight: "trace-panel",
     metrics: [
-      { label: "Latency", value: "45ms" },
-      { label: "Tokens", value: "1,250" },
-      { label: "Cost", value: "$0.08" },
+      { label: "Latency", value: "Review" },
+      { label: "Tokens", value: "Context" },
+      { label: "Cost", value: "Trace context" },
     ],
   },
   {
@@ -41,9 +41,9 @@ const demoSteps: DemoStep[] = [
     feature: "Agent Graph",
     highlight: "agent-graph",
     metrics: [
-      { label: "Agents", value: "5" },
-      { label: "Steps", value: "12" },
-      { label: "Duration", value: "2.3s" },
+      { label: "Agents", value: "Map" },
+      { label: "Steps", value: "Review" },
+      { label: "Duration", value: "Context" },
     ],
   },
   {
@@ -54,9 +54,9 @@ const demoSteps: DemoStep[] = [
     feature: "Error Analysis",
     highlight: "error-panel",
     metrics: [
-      { label: "Errors", value: "3" },
-      { label: "Severity", value: "High" },
-      { label: "Impact", value: "2.1%" },
+      { label: "Errors", value: "Inspect" },
+      { label: "Severity", value: "Review" },
+      { label: "Impact", value: "Context" },
     ],
   },
   {
@@ -67,8 +67,8 @@ const demoSteps: DemoStep[] = [
     feature: "Security",
     highlight: "security-panel",
     metrics: [
-      { label: "PII Found", value: "8" },
-      { label: "PII fields", value: "Review" },
+      { label: "PII Found", value: "Review" },
+      { label: "PII fields", value: "Context" },
       { label: "Privacy", value: "Controls" },
     ],
   },
@@ -80,7 +80,7 @@ const demoSteps: DemoStep[] = [
     feature: "Analytics",
     highlight: "analytics-panel",
     metrics: [
-      { label: "Avg Latency", value: "52ms" },
+      { label: "Latency", value: "Explore" },
       { label: "Quality", value: "Signals" },
       { label: "Trend", value: "Explore" },
     ],

@@ -6,7 +6,7 @@ import { FreeTrialForm } from "@/components/FreeTrialForm";
 import { Footer } from "@/components/Footer";
 
 /**
- * Free Trial Page
+ * Evaluation request page
  * 
  * Design Philosophy: Data-Driven Elegance
  * - Deep navy background with vibrant teal accents
@@ -58,7 +58,7 @@ const features = [
 
 export default function FreeTrial() {
   useEffect(() => {
-    trackPageView("Free Trial", "/free-trial");
+    trackPageView("Evaluation", "/free-trial");
   }, []);
 
   return (
@@ -121,7 +121,7 @@ export default function FreeTrial() {
 
               {/* Features List */}
               <div>
-                <h3 className="text-lg font-bold mb-4 text-foreground">Trial Features</h3>
+                <h3 className="text-lg font-bold mb-4 text-foreground">Evaluation Features</h3>
                 <ul className="space-y-3">
                   {features.map((feature, idx) => (
                     <li key={idx} className="flex items-start gap-3">
@@ -164,19 +164,19 @@ export default function FreeTrial() {
               </p>
             </div>
             <div>
-              <h3 className="font-semibold text-foreground mb-2">How long is the trial?</h3>
+              <h3 className="font-semibold text-foreground mb-2">How is the evaluation scoped?</h3>
               <p className="text-sm text-muted-foreground">
                 The evaluation period and included workflows can be discussed with the OpsNexAI team.
               </p>
             </div>
             <div>
-              <h3 className="font-semibold text-foreground mb-2">Can I extend the trial?</h3>
+              <h3 className="font-semibold text-foreground mb-2">Can the evaluation be extended?</h3>
               <p className="text-sm text-muted-foreground">
                 Contact the OpsNexAI team to discuss your evaluation needs and next steps.
               </p>
             </div>
             <div>
-              <h3 className="font-semibold text-foreground mb-2">What happens after the trial?</h3>
+              <h3 className="font-semibold text-foreground mb-2">What happens after the evaluation?</h3>
               <p className="text-sm text-muted-foreground">
                 The OpsNexAI team can explain available next steps after an evaluation.
               </p>

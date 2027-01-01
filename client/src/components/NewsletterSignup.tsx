@@ -68,7 +68,7 @@ export function NewsletterSignup({ isOpen, onClose }: NewsletterSignupProps) {
     const resourceUrls: Record<string, string> = {
       strategy: "/resources/STRATEGY.pdf",
       competitive: "/resources/COMPETITIVE_MATRIX.pdf",
-      pricing: "/resources/PRICING_GUIDE.pdf",
+      workflow: "/resources/WORKFLOW_GUIDE.pdf",
     };
 
     const url = resourceUrls[resourceName];

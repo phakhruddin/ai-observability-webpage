@@ -35,20 +35,20 @@ export default function Contact() {
             </a>
           </Link>
           <nav className="hidden md:flex gap-8">
-            <Link href="/#features">
+            <Link href="/#capabilities">
               <a className="text-sm text-muted-foreground hover:text-accent transition-colors">Features</a>
             </Link>
-            <Link href="/#comparison">
-              <a className="text-sm text-muted-foreground hover:text-accent transition-colors">Comparison</a>
+            <Link href="/#how-it-works">
+              <a className="text-sm text-muted-foreground hover:text-accent transition-colors">How it works</a>
             </Link>
-            <Link href="/#testimonials">
-              <a className="text-sm text-muted-foreground hover:text-accent transition-colors">Testimonials</a>
+            <Link href="/#use-cases">
+              <a className="text-sm text-muted-foreground hover:text-accent transition-colors">Use cases</a>
             </Link>
-            <Link href="/#pricing">
-              <a className="text-sm text-muted-foreground hover:text-accent transition-colors">Pricing</a>
+            <Link href="/#insights">
+              <a className="text-sm text-muted-foreground hover:text-accent transition-colors">Insights</a>
             </Link>
             <Link href="/free-trial">
-              <a className="text-sm text-muted-foreground hover:text-accent transition-colors">Free Trial</a>
+              <a className="text-sm text-muted-foreground hover:text-accent transition-colors">Request Evaluation</a>
             </Link>
           </nav>
           <Link href="/">
@@ -175,11 +175,11 @@ export default function Contact() {
               <div className="bg-accent/10 border border-accent/20 rounded-lg p-6">
                 <h3 className="font-semibold text-foreground mb-4">Quick Links</h3>
                 <div className="space-y-2">
-                  <Link href="/#features">
+                  <Link href="/#capabilities">
                     <a className="block text-sm text-accent hover:underline">View Features</a>
                   </Link>
-                  <Link href="/#pricing">
-                    <a className="block text-sm text-accent hover:underline">View Pricing</a>
+                  <Link href="/integration-guides">
+                    <a className="block text-sm text-accent hover:underline">View Integration Guides</a>
                   </Link>
                   <a href="https://github.com/phakhruddin/ai-observability-docs" className="block text-sm text-accent hover:underline">
                     Documentation

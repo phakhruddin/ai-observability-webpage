@@ -1,341 +1,108 @@
-import { useState, useEffect } from "react";
 import { Card } from "@/components/ui/card";
-import { Progress } from "@/components/ui/progress";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { trackIntegrationConnect, trackRecommendationClick } from "@/lib/dashboardAnalytics";
-import {
-  LineChart,
-  Line,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer,
-  PieChart,
-  Pie,
-  Cell,
-} from "recharts";
-import {
-  TrendingUp,
-  AlertCircle,
-  Zap,
-  Clock,
-  CheckCircle2,
-  AlertTriangle,
-  Database,
-  Slack,
-  Cloud,
-  GitBranch,
-} from "lucide-react";
+import { AlertCircle, Database, Slack, Cloud, GitBranch, CheckCircle2 } from "lucide-react";
 
-/**
- * Trial Dashboard Component
- * 
- * Displays key metrics during the free trial period:
- * - Log volume ingested
- * - Alerts triggered and reduced
- * - Integration status
- * - Trial progress
- * - Estimated value/savings
- * 
- * Design: Professional metrics dashboard with teal accents
- */
-
-interface DashboardMetrics {
-  logsIngested: number;
-  alertsTriggered: number;
-  alertsReduced: number;
-  avgResponseTime: number;
-  integrationsConnected: number;
-  trialDaysRemaining: number;
-  estimatedSavings: number;
-}
-
-interface IntegrationStatus {
-  name: string;
-  icon: React.ReactNode;
-  status: "connected" | "pending" | "available";
-  lastSync?: string;
-}
-
-const logVolumeData = [
-  { day: "Day 1", logs: 2400, alerts: 240 },
-  { day: "Day 2", logs: 3210, alerts: 221 },
-  { day: "Day 3", logs: 2290, alerts: 229 },
-  { day: "Day 4", logs: 2000, alerts: 200 },
-  { day: "Day 5", logs: 2181, alerts: 220 },
-  { day: "Day 6", logs: 2500, alerts: 250 },
-  { day: "Day 7", logs: 2100, alerts: 210 },
+const integrations = [
+  { name: "CloudWatch", icon: <Cloud className="h-5 w-5" />, status: "Available to review" },
+  { name: "Slack", icon: <Slack className="h-5 w-5" />, status: "Available to review" },
+  { name: "Kubernetes", icon: <GitBranch className="h-5 w-5" />, status: "Available to review" },
+  { name: "Database", icon: <Database className="h-5 w-5" />, status: "Available to review" },
 ];
 
-const alertReductionData = [
-  { name: "Noise", value: 65, fill: "#ef4444" },
-  { name: "Critical", value: 25, fill: "#06b6d4" },
-  { name: "Warning", value: 10, fill: "#f59e0b" },
-];
-
-const integrations: IntegrationStatus[] = [
-  { name: "CloudWatch", icon: <Cloud className="w-5 h-5" />, status: "connected", lastSync: "2 min ago" },
-  { name: "Slack", icon: <Slack className="w-5 h-5" />, status: "connected", lastSync: "1 min ago" },
-  { name: "Kubernetes", icon: <GitBranch className="w-5 h-5" />, status: "pending" },
-  { name: "Database", icon: <Database className="w-5 h-5" />, status: "available" },
+const workflowAreas = [
+  {
+    title: "Trace context",
+    value: "Review",
+    description: "Inspect prompts, model calls, retrieval, tools, and decisions in one workflow view.",
+    icon: <Database className="h-7 w-7 text-accent opacity-70" />,
+  },
+  {
+    title: "Alert behavior",
+    value: "Explore",
+    description: "Review the signals and routing questions that matter for your AI operations.",
+    icon: <AlertCircle className="h-7 w-7 text-accent opacity-70" />,
+  },
+  {
+    title: "Agent handoffs",
+    value: "Inspect",
+    description: "Follow delegation, tool calls, retries, and handoffs across a multi-step execution.",
+    icon: <GitBranch className="h-7 w-7 text-accent opacity-70" />,
+  },
+  {
+    title: "Response signals",
+    value: "Compare",
+    description: "Bring quality, performance, privacy, and cost questions into the same trace context.",
+    icon: <CheckCircle2 className="h-7 w-7 text-accent opacity-70" />,
+  },
 ];
 
 export function TrialDashboard() {
-  const [metrics, setMetrics] = useState<DashboardMetrics>({
-    logsIngested: 15240,
-    alertsTriggered: 1240,
-    alertsReduced: 806,
-    avgResponseTime: 4.2,
-    integrationsConnected: 2,
-    trialDaysRemaining: 9,
-    estimatedSavings: 2400,
-  });
-
-  // Simulate real-time metric updates
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setMetrics((prev) => ({
-        ...prev,
-        logsIngested: prev.logsIngested + Math.floor(Math.random() * 500),
-        alertsTriggered: prev.alertsTriggered + Math.floor(Math.random() * 20),
-        alertsReduced: prev.alertsReduced + Math.floor(Math.random() * 15),
-      }));
-    }, 5000);
-
-    return () => clearInterval(interval);
-  }, []);
-
-  const alertReductionPercentage = Math.round(
-    (metrics.alertsReduced / metrics.alertsTriggered) * 100
-  );
-
-  const trialProgressPercentage = Math.round(((14 - metrics.trialDaysRemaining) / 14) * 100);
-
   return (
     <div className="space-y-8">
-      {/* Trial Progress */}
-      <Card className="bg-gradient-to-r from-accent/10 to-accent/5 border-accent/20 p-6">
-        <div className="flex items-start justify-between mb-4">
-          <div>
-            <h3 className="text-lg font-semibold text-foreground mb-2">Trial Progress</h3>
-            <p className="text-sm text-muted-foreground">
-              {metrics.trialDaysRemaining} days remaining in your free trial
-            </p>
-          </div>
-          <Badge className="bg-accent text-accent-foreground">{trialProgressPercentage}%</Badge>
-        </div>
-        <Progress value={trialProgressPercentage} className="h-2" />
-        <div className="flex justify-between mt-4 text-xs text-muted-foreground">
-          <span>Started</span>
-          <span>Day {14 - metrics.trialDaysRemaining} of 14</span>
-        </div>
+      <Card className="border-accent/20 bg-gradient-to-r from-accent/10 to-accent/5 p-6">
+        <h3 className="text-lg font-semibold text-foreground">Evaluation workspace</h3>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">
+          Use this view to organize the traces, integrations, and operational questions you want to discuss with the OpsNexAI team.
+        </p>
       </Card>
 
-      {/* Key Metrics Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* Logs Ingested */}
-        <Card className="bg-card border-border p-6">
-          <div className="flex items-start justify-between mb-4">
-            <div>
-              <p className="text-sm text-muted-foreground mb-1">Logs Ingested</p>
-              <p className="text-3xl font-bold text-foreground">
-                {(metrics.logsIngested / 1000).toFixed(1)}K
-              </p>
-            </div>
-            <Database className="w-8 h-8 text-accent opacity-20" />
-          </div>
-          <p className="text-xs text-muted-foreground">+{Math.floor(Math.random() * 500)} today</p>
-        </Card>
-
-        {/* Alerts Triggered */}
-        <Card className="bg-card border-border p-6">
-          <div className="flex items-start justify-between mb-4">
-            <div>
-              <p className="text-sm text-muted-foreground mb-1">Alerts Triggered</p>
-              <p className="text-3xl font-bold text-foreground">{metrics.alertsTriggered}</p>
-            </div>
-            <AlertCircle className="w-8 h-8 text-accent opacity-20" />
-          </div>
-          <p className="text-xs text-muted-foreground">+{Math.floor(Math.random() * 20)} today</p>
-        </Card>
-
-        {/* Alerts Reduced */}
-        <Card className="bg-card border-border p-6">
-          <div className="flex items-start justify-between mb-4">
-            <div>
-              <p className="text-sm text-muted-foreground mb-1">Noise Eliminated</p>
-              <p className="text-3xl font-bold text-accent">{metrics.alertsReduced}</p>
-            </div>
-            <Zap className="w-8 h-8 text-accent opacity-20" />
-          </div>
-          <p className="text-xs text-muted-foreground">{alertReductionPercentage}% of alerts</p>
-        </Card>
-
-        {/* Avg Response Time */}
-        <Card className="bg-card border-border p-6">
-          <div className="flex items-start justify-between mb-4">
-            <div>
-              <p className="text-sm text-muted-foreground mb-1">Avg Response Time</p>
-              <p className="text-3xl font-bold text-foreground">{metrics.avgResponseTime}m</p>
-            </div>
-            <Clock className="w-8 h-8 text-accent opacity-20" />
-          </div>
-          <p className="text-xs text-muted-foreground">↓ 65% vs industry avg</p>
-        </Card>
-      </div>
-
-      {/* Estimated Value */}
-      <Card className="bg-gradient-to-r from-green-500/10 to-green-500/5 border-green-500/20 p-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h3 className="text-lg font-semibold text-foreground mb-2">Cost context</h3>
-            <p className="text-sm text-muted-foreground">
-              Based on your current usage and alert reduction
-            </p>
-          </div>
-          <div className="text-right">
-            <p className="text-4xl font-bold text-green-500">$Review</p>
-            <p className="text-xs text-muted-foreground mt-1">vs manual monitoring</p>
-          </div>
-        </div>
-      </Card>
-
-      {/* Charts Section */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Log Volume Trend */}
-        <Card className="bg-card border-border p-6">
-          <h3 className="text-lg font-semibold text-foreground mb-4">Log Volume Trend</h3>
-          <ResponsiveContainer width="100%" height={300}>
-            <LineChart data={logVolumeData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" />
-              <XAxis dataKey="day" stroke="rgba(255,255,255,0.5)" />
-              <YAxis stroke="rgba(255,255,255,0.5)" />
-              <Tooltip
-                contentStyle={{
-                  backgroundColor: "rgba(0,0,0,0.8)",
-                  border: "1px solid rgba(6,182,212,0.5)",
-                  borderRadius: "8px",
-                }}
-              />
-              <Legend />
-              <Line
-                type="monotone"
-                dataKey="logs"
-                stroke="#06b6d4"
-                strokeWidth={2}
-                dot={{ fill: "#06b6d4", r: 4 }}
-              />
-            </LineChart>
-          </ResponsiveContainer>
-        </Card>
-
-        {/* Alert Distribution */}
-        <Card className="bg-card border-border p-6">
-          <h3 className="text-lg font-semibold text-foreground mb-4">Alert Distribution</h3>
-          <ResponsiveContainer width="100%" height={300}>
-            <PieChart>
-              <Pie
-                data={alertReductionData}
-                cx="50%"
-                cy="50%"
-                labelLine={false}
-                label={({ name, value }) => `${name}: ${value}%`}
-                outerRadius={100}
-                fill="#8884d8"
-                dataKey="value"
-              >
-                {alertReductionData.map((entry, index) => (
-                  <Cell key={`cell-${index}`} fill={entry.fill} />
-                ))}
-              </Pie>
-              <Tooltip />
-            </PieChart>
-          </ResponsiveContainer>
-        </Card>
-      </div>
-
-      {/* Integration Status */}
-      <Card className="bg-card border-border p-6">
-        <h3 className="text-lg font-semibold text-foreground mb-4">Connected Integrations</h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {integrations.map((integration, idx) => (
-            <div
-              key={idx}
-              className="p-4 rounded-lg border border-border/50 bg-background/50 hover:border-accent/50 transition-colors"
-            >
-              <div className="flex items-start justify-between mb-3">
-                <div className="text-accent">{integration.icon}</div>
-                {integration.status === "connected" && (
-                  <CheckCircle2 className="w-5 h-5 text-green-500" />
-                )}
-                {integration.status === "pending" && (
-                  <AlertTriangle className="w-5 h-5 text-yellow-500" />
-                )}
-                {integration.status === "available" && (
-                  <AlertCircle className="w-5 h-5 text-muted-foreground" />
-                )}
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+        {workflowAreas.map((area) => (
+          <Card key={area.title} className="border-border bg-card p-6">
+            <div className="mb-4 flex items-start justify-between">
+              <div>
+                <p className="mb-1 text-sm text-muted-foreground">{area.title}</p>
+                <p className="text-2xl font-bold text-foreground">{area.value}</p>
               </div>
-              <h4 className="font-semibold text-foreground mb-1">{integration.name}</h4>
-              {integration.status === "connected" && (
-                <p className="text-xs text-green-500">Connected • {integration.lastSync}</p>
-              )}
-              {integration.status === "pending" && (
-                <p className="text-xs text-yellow-500">Setup in progress</p>
-              )}
-              {integration.status === "available" && (
-                <Button
-                  size="sm"
-                  variant="outline"
-                  className="w-full mt-2 text-xs h-8"
-                  onClick={() => trackIntegrationConnect(integration.name)}
-                >
-                  Connect
-                </Button>
-              )}
+              {area.icon}
+            </div>
+            <p className="text-xs leading-5 text-muted-foreground">{area.description}</p>
+          </Card>
+        ))}
+      </div>
+
+      <Card className="border-accent/20 bg-accent/5 p-6">
+        <h3 className="text-lg font-semibold text-foreground">Cost and quality context</h3>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">
+          Connect provider usage, prompt versions, retries, model routing, tool calls, and user workflows before deciding what to investigate or change.
+        </p>
+      </Card>
+
+      <Card className="border-border bg-card p-6">
+        <h3 className="mb-4 text-lg font-semibold text-foreground">Integration paths</h3>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {integrations.map((integration) => (
+            <div key={integration.name} className="rounded-lg border border-border/50 bg-background/50 p-4">
+              <div className="mb-3 flex items-start justify-between">
+                <div className="text-accent">{integration.icon}</div>
+                <CheckCircle2 className="h-5 w-5 text-accent/70" />
+              </div>
+              <h4 className="mb-1 font-semibold text-foreground">{integration.name}</h4>
+              <p className="mb-3 text-xs text-muted-foreground">{integration.status}</p>
+              <Button size="sm" variant="outline" className="h-8 w-full text-xs" onClick={() => trackIntegrationConnect(integration.name)}>
+                Review path
+              </Button>
             </div>
           ))}
         </div>
       </Card>
 
-      {/* Recommendations */}
-      <Card className="bg-card border-border p-6">
-        <h3 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
-          <TrendingUp className="w-5 h-5 text-accent" />
-          Recommendations
-        </h3>
+      <Card className="border-border bg-card p-6">
+        <h3 className="mb-4 text-lg font-semibold text-foreground">Suggested evaluation questions</h3>
         <div className="space-y-3">
-          <div
-            className="p-4 rounded-lg bg-accent/10 border border-accent/20 cursor-pointer hover:border-accent/40 transition-colors"
-            onClick={() => trackRecommendationClick("Connect Kubernetes Logs")}
-          >
-            <p className="text-sm font-medium text-foreground mb-1">Connect Kubernetes Logs</p>
-            <p className="text-xs text-muted-foreground">
-              You're missing insights from your Kubernetes cluster. Connecting will increase alert accuracy by ~20%.
-            </p>
-          </div>
-          <div
-            className="p-4 rounded-lg bg-accent/10 border border-accent/20 cursor-pointer hover:border-accent/40 transition-colors"
-            onClick={() => trackRecommendationClick("Enable Slack Notifications")}
-          >
-            <p className="text-sm font-medium text-foreground mb-1">Enable Slack Notifications</p>
-            <p className="text-xs text-muted-foreground">
-              Review critical alerts directly in your team's Slack channel.
-            </p>
-          </div>
-          <div
-            className="p-4 rounded-lg bg-accent/10 border border-accent/20 cursor-pointer hover:border-accent/40 transition-colors"
-            onClick={() => trackRecommendationClick("Create Custom Dashboards")}
-          >
-            <p className="text-sm font-medium text-foreground mb-1">Create Custom Dashboards</p>
-            <p className="text-xs text-muted-foreground">
-              Build team-specific dashboards to monitor metrics that matter most to your operations.
-            </p>
-          </div>
+          <button className="w-full rounded-lg border border-accent/20 bg-accent/10 p-4 text-left transition-colors hover:border-accent/40" onClick={() => trackRecommendationClick("Trace representative workflow")}>
+            <p className="mb-1 text-sm font-medium text-foreground">Trace a representative workflow</p>
+            <p className="text-xs text-muted-foreground">Choose an AI path where prompt, model, tool, and outcome context would help your team investigate behavior.</p>
+          </button>
+          <button className="w-full rounded-lg border border-accent/20 bg-accent/10 p-4 text-left transition-colors hover:border-accent/40" onClick={() => trackRecommendationClick("Review notification path")}>
+            <p className="mb-1 text-sm font-medium text-foreground">Review the notification path</p>
+            <p className="text-xs text-muted-foreground">Discuss where operational findings should be reviewed and who should be involved.</p>
+          </button>
+          <button className="w-full rounded-lg border border-accent/20 bg-accent/10 p-4 text-left transition-colors hover:border-accent/40" onClick={() => trackRecommendationClick("Define workflow dashboard")}>
+            <p className="mb-1 text-sm font-medium text-foreground">Define a workflow dashboard</p>
+            <p className="text-xs text-muted-foreground">Identify the quality, performance, privacy, and cost signals your team wants to compare.</p>
+          </button>
         </div>
       </Card>
     </div>

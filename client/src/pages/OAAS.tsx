@@ -124,7 +124,7 @@ export default function OpsNexAI() {
               <TrendingUp className="w-8 h-8 text-accent mb-4" />
               <h3 className="text-lg font-semibold mb-2">Expensive Tools</h3>
               <p className="text-muted-foreground">
-                Enterprise observability platforms cost thousands/month and require dedicated DevOps expertise to operate.
+                Existing observability environments can involve multiple tools and dedicated operational effort to maintain.
               </p>
             </Card>
 

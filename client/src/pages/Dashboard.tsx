@@ -5,7 +5,6 @@ import { LogOut, Settings, Bell, HelpCircle } from "lucide-react";
 import { trackPageView } from "@/lib/analytics";
 import { trackDashboardView, trackUpgradeClick } from "@/lib/dashboardAnalytics";
 import { TrialDashboard } from "@/components/TrialDashboard";
-import { SlackStatusWidget } from "@/components/SlackStatusWidget";
 import { TrialNotificationManager } from "@/components/TrialNotificationManager";
 import { Footer } from "@/components/Footer";
 
@@ -29,7 +28,7 @@ export default function Dashboard() {
   const [userEmail, setUserEmail] = useState("john@example.com");
 
   useEffect(() => {
-    trackPageView("Trial Dashboard", "/dashboard");
+    trackPageView("Evaluation Dashboard", "/dashboard");
     trackDashboardView();
     
     // In production, fetch user data from backend
@@ -95,16 +94,16 @@ export default function Dashboard() {
       <main className="container mx-auto px-4 py-8">
         {/* Page Header */}
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-foreground mb-2">Trial Dashboard</h1>
+          <h1 className="text-4xl font-bold text-foreground mb-2">Evaluation Dashboard</h1>
           <p className="text-lg text-muted-foreground">
-            Monitor your OpsNexAI usage and see the value in real-time
+            Review the OpsNexAI workflow context available for discussion
           </p>
         </div>
 
         {/* Dashboard Content */}
         <TrialDashboard />
 
-        {/* Trial Notifications Section */}
+        {/* Evaluation status section */}
         <div className="mt-12">
           <TrialNotificationManager
             email={userEmail}
@@ -113,18 +112,13 @@ export default function Dashboard() {
           />
         </div>
 
-        {/* Slack Status Section */}
-        <div className="mt-12 p-8 rounded-lg bg-card border border-border">
-          <SlackStatusWidget />
-        </div>
-
         {/* CTA Section */}
         <div className="mt-12 p-8 rounded-lg bg-gradient-to-r from-accent/10 to-accent/5 border border-accent/20">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div>
-              <h3 className="text-xl font-bold text-foreground mb-2">Ready to Go Live?</h3>
+              <h3 className="text-xl font-bold text-foreground mb-2">Ready to discuss next steps?</h3>
               <p className="text-muted-foreground">
-                Your trial is demonstrating clear value. Upgrade to a paid plan to continue monitoring after day 14.
+                Contact the OpsNexAI team to review the workflows, integrations, and controls relevant to your evaluation.
               </p>
             </div>
             <div className="flex gap-3 flex-shrink-0">
@@ -140,11 +134,11 @@ export default function Dashboard() {
             <Button
               className="bg-accent text-accent-foreground hover:opacity-90"
               onClick={() => {
-                trackUpgradeClick("View Pricing");
-                setLocation("/pricing");
+                trackUpgradeClick("Discuss Evaluation");
+                setLocation("/contact");
               }}
             >
-              View Pricing
+                Discuss Evaluation
             </Button>
             </div>
           </div>

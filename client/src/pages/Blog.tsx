@@ -137,7 +137,7 @@ function CaseStudyCard({ study }: { study: CaseStudyProps }) {
           className="bg-accent hover:bg-accent/90 text-background"
           onClick={() => window.location.href = "/contact"}
         >
-          Start Your Free Trial <ArrowRight className="ml-2 w-4 h-4" />
+          Request an Evaluation <ArrowRight className="ml-2 w-4 h-4" />
         </Button>
       </div>
     </article>
@@ -346,9 +346,7 @@ export default function Blog() {
             </div>
             <h3 className="text-2xl font-bold mb-3">The Future of AI-Powered Observability</h3>
             <p className="text-muted-foreground mb-4">Explore how AI is transforming incident response, from anomaly detection to root cause analysis. Learn what's next in observability.</p>
-            <button className="text-accent hover:text-accent/80 flex items-center gap-2">
-              Read Article <ArrowRight className="w-4 h-4" />
-            </button>
+            <p className="text-sm text-muted-foreground">Summary preview available in this portal.</p>
           </article>
           <article className="border-b border-accent/10 pb-8 last:border-b-0">
             <div className="flex items-center gap-2 text-sm text-muted-foreground mb-3">
@@ -360,9 +358,7 @@ export default function Blog() {
             </div>
             <h3 className="text-2xl font-bold mb-3">Best Practices: Setting Up Alert Rules for Maximum Signal</h3>
             <p className="text-muted-foreground mb-4">Master the art of alert configuration. Learn how to reduce noise, improve signal-to-noise ratio, and build rules that actually matter.</p>
-            <button className="text-accent hover:text-accent/80 flex items-center gap-2">
-              Read Article <ArrowRight className="w-4 h-4" />
-            </button>
+            <p className="text-sm text-muted-foreground">Summary preview available in this portal.</p>
           </article>
         </div>
       </section>
@@ -370,8 +366,8 @@ export default function Blog() {
       {/* Testimonials Section */}
       <section className="py-20 border-t border-accent/10">
         <div className="container max-w-4xl mx-auto px-4 mb-12">
-          <h2 className="text-3xl font-bold mb-2">Success Stories</h2>
-          <p className="text-lg text-muted-foreground">Hear from teams using OpsNexAI to transform their observability</p>
+          <h2 className="text-3xl font-bold mb-2">Workflow Patterns</h2>
+          <p className="text-lg text-muted-foreground">Review neutral patterns for inspecting and operating AI workflows.</p>
         </div>
         <div className="container max-w-4xl mx-auto px-4">
           <OAASTestimonials />

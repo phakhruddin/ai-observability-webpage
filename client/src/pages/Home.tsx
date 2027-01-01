@@ -162,7 +162,7 @@ export default function Home() {
                 {[
                   ['User request', 'Find a replacement part'],
                   ['Planner agent', 'Delegated inventory lookup'],
-                  ['Inventory tool', 'Returned 3 candidate parts'],
+                  ['Inventory tool', 'Returned candidate parts'],
                   ['Evaluation', 'Context mismatch detected'],
                 ].map(([label, value], index) => (
                   <div key={label} className="flex gap-3 rounded-xl border border-border/60 bg-background/50 p-3">
@@ -172,8 +172,8 @@ export default function Home() {
                 ))}
               </div>
               <div className="mt-4 grid grid-cols-3 gap-3 text-center">
-                <div className="rounded-lg bg-secondary/70 p-3"><p className="text-xs text-muted-foreground">Model calls</p><p className="mt-1 font-semibold">03</p></div>
-                <div className="rounded-lg bg-secondary/70 p-3"><p className="text-xs text-muted-foreground">Tool calls</p><p className="mt-1 font-semibold">02</p></div>
+                <div className="rounded-lg bg-secondary/70 p-3"><p className="text-xs text-muted-foreground">Model calls</p><p className="mt-1 font-semibold">Trace</p></div>
+                <div className="rounded-lg bg-secondary/70 p-3"><p className="text-xs text-muted-foreground">Tool calls</p><p className="mt-1 font-semibold">Context</p></div>
                 <div className="rounded-lg bg-secondary/70 p-3"><p className="text-xs text-muted-foreground">Decision</p><p className="mt-1 font-semibold text-amber-300">Review</p></div>
               </div>
             </div>

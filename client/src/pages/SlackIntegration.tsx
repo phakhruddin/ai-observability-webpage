@@ -5,7 +5,6 @@ import { ArrowLeft, Slack, Download, ExternalLink, Video } from "lucide-react";
 import { trackPageView } from "@/lib/analytics";
 import { trackSlackGuideStart, trackSlackBotSetup } from "@/lib/guideAnalytics";
 import { SlackIntegrationGuide } from "@/components/SlackIntegrationGuide";
-import { SlackStatusWidget } from "@/components/SlackStatusWidget";
 import { VideoPlayer } from "@/components/VideoPlayer";
 import { Footer } from "@/components/Footer";
 
@@ -97,19 +96,19 @@ export default function SlackIntegration() {
             </div>
           </div>
 
-          {/* Quick Stats */}
+          {/* Integration context */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8">
             <div className="p-4 rounded-lg bg-card border border-border">
-              <p className="text-sm text-muted-foreground mb-1">Setup Time</p>
-              <p className="text-2xl font-bold text-accent">5 min</p>
+              <p className="text-sm text-muted-foreground mb-1">Setup approach</p>
+              <p className="text-2xl font-bold text-accent">Guided review</p>
             </div>
             <div className="p-4 rounded-lg bg-card border border-border">
-              <p className="text-sm text-muted-foreground mb-1">Difficulty</p>
-              <p className="text-2xl font-bold text-accent">Easy</p>
+              <p className="text-sm text-muted-foreground mb-1">Workflow fit</p>
+              <p className="text-2xl font-bold text-accent">Discuss</p>
             </div>
             <div className="p-4 rounded-lg bg-card border border-border">
-              <p className="text-sm text-muted-foreground mb-1">Support</p>
-              <p className="text-2xl font-bold text-accent">24/7</p>
+              <p className="text-sm text-muted-foreground mb-1">Questions</p>
+              <p className="text-2xl font-bold text-accent">Contact us</p>
             </div>
           </div>
         </div>
@@ -159,11 +158,6 @@ export default function SlackIntegration() {
         {/* Integration Guide Component */}
         <SlackIntegrationGuide />
 
-        {/* Status Widget */}
-        <div className="mt-12">
-          <SlackStatusWidget />
-        </div>
-
         {/* Next Steps */}
         <div className="mt-12 p-8 rounded-lg bg-gradient-to-r from-accent/10 to-accent/5 border border-accent/20">
           <h2 className="text-2xl font-bold text-foreground mb-4">Next Steps</h2>
@@ -184,7 +178,7 @@ export default function SlackIntegration() {
             <div>
               <h3 className="font-semibold text-foreground mb-2">Need Help?</h3>
               <p className="text-muted-foreground mb-4">
-                Our support team is available 24/7 to help you get set up.
+                Contact the OpsNexAI team with setup questions or workflow details.
               </p>
               <Button
                 variant="outline"
